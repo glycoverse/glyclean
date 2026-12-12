@@ -68,15 +68,6 @@ aggregate(
   seed = 123
 )
 
-# S3 method for class 'glyexp_experiment'
-glyclean_aggregate(
-  exp,
-  to_level = NULL,
-  standardize_variable = TRUE,
-  f = sum,
-  seed = 123
-)
-
 # Default S3 method
 glyclean_aggregate(
   exp,
@@ -91,12 +82,13 @@ glyclean_aggregate(
 
 - exp:
 
-  A glycomics or glycoproteomics container: a
-  [`glyexp::GlycomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycomicSE.html),
-  [`glyexp::GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycoproteomicSE.html),
-  or legacy `glyexp_experiment` object. Ordinary scales (`raw`, `log`,
-  `log2`, and `log10`) are converted internally to raw abundances for
-  aggregation. `logx` is rejected.
+  A
+  [`glyexp::GlycomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycomicSE.html)
+  or
+  [`glyexp::GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycoproteomicSE.html)
+  object. Ordinary scales (`raw`, `log`, `log2`, and `log10`) are
+  converted internally to raw abundances for aggregation. `logx` is
+  rejected.
 
 - to_level:
 

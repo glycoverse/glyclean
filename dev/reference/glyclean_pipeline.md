@@ -45,15 +45,15 @@ list). Use `step[["function"]]` to inspect the function. Pipelines are
 ordinary lists, not callable functions: use
 `apply_pipeline(exp, pipeline)`.
 
-Successful processing calls append to `metadata(exp)$pipeline` (or
-`exp$meta_data$pipeline` for legacy experiments). Automatic operations
-record the concrete operations they execute. QC summaries and plots do
-not modify history. Applying even an empty pipeline fills absent `scale`
-metadata with `"raw"` in older glyco SE results, without modifying the
-input. The experiment still contains only one abundance assay; history
-contains parameters, not copies of intermediate assays. Grouping values
-are frozen for replay. When `by` is supplied as a column name, that
-original name is retained for printing the recorded step.
+Successful processing calls append to `metadata(exp)$pipeline`.
+Automatic operations record the concrete operations they execute. QC
+summaries and plots do not modify history. Applying even an empty
+pipeline fills absent `scale` metadata with `"raw"` in older glyco SE
+results, without modifying the input. The experiment still contains only
+one abundance assay; history contains parameters, not copies of
+intermediate assays. Grouping values are frozen for replay. When `by` is
+supplied as a column name, that original name is retained for printing
+the recorded step.
 
 Replaying a history requires the same original input and compatible
 package versions and RNG configuration. Each stochastic operation

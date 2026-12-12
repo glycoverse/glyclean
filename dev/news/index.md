@@ -2,6 +2,15 @@
 
 ## glyclean (development version)
 
+### Breaking changes
+
+- Preprocessing and quality control no longer accept
+  [`glyexp::experiment()`](https://glycoverse.github.io/glyexp/reference/experiment.html)
+  objects. Use `GlycomicSE` or `GlycoproteomicSE` for glyco-specific
+  operations and `SummarizedExperiment` for general operations. (#58)
+
+### New features and improvements
+
 - New
   [`impute_dreamai()`](https://glycoverse.github.io/glyclean/dev/reference/impute_dreamai.md)
   fills missing abundances using all or a subset of the six methods in a

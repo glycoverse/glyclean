@@ -80,8 +80,8 @@ Calls and parameter expressions support tidy-evaluation injection with
 fields: <code>function</code> (the function object) and <code>parameters</code> (a named list).
 Use <code>step[["function"]]</code> to inspect the function. Pipelines are ordinary
 lists, not callable functions: use <code>apply_pipeline(exp, pipeline)</code>.</p>
-<p>Successful processing calls append to <code>metadata(exp)$pipeline</code> (or
-<code>exp$meta_data$pipeline</code> for legacy experiments). Automatic operations record
+<p>Successful processing calls append to <code>metadata(exp)$pipeline</code>.
+Automatic operations record
 the concrete operations they execute. QC summaries and plots do not modify
 history. Applying even an empty pipeline fills absent <code>scale</code> metadata with
 <code>"raw"</code> in older glyco SE results, without modifying the input. The experiment

@@ -23,7 +23,7 @@ factor/vector inputs.
 
 - sample_info:
 
-  The sample_info data frame (for experiment objects)
+  A data frame of sample annotations.
 
 - param_name:
 

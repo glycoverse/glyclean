@@ -22,8 +22,9 @@ remove_constant(x, by = NULL, strict = FALSE)
 
 - by:
 
-  Either a column name in `sample_info` (string) or a vector specifying
-  group assignments for each sample.
+  Either a column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  (string) or a vector specifying group assignments for each sample.
 
 - strict:
 

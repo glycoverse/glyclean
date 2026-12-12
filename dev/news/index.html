@@ -33,11 +33,18 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="glyclean-development-version">glyclean (development version)<a class="anchor" aria-label="anchor" href="#glyclean-development-version"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<ul><li>Preprocessing and quality control no longer accept <code><a href="https://glycoverse.github.io/glyexp/reference/experiment.html" class="external-link">glyexp::experiment()</a></code> objects. Use <code>GlycomicSE</code> or <code>GlycoproteomicSE</code> for glyco-specific operations and <code>SummarizedExperiment</code> for general operations. (#58)</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-features-and-improvements-development-version">New features and improvements<a class="anchor" aria-label="anchor" href="#new-features-and-improvements-development-version"></a></h3>
 <ul><li>New <code><a href="../reference/impute_dreamai.html">impute_dreamai()</a></code> fills missing abundances using all or a subset of the six methods in a separately installed DreamAI package. (#57)</li>
 <li>For glycoproteomics data, <code><a href="../reference/auto_clean.html">auto_clean()</a></code> now applies median normalization only before imputation and proceeds directly from aggregation to batch correction. (#56)</li>
 <li>
 <code><a href="../reference/aggregate.html">aggregate()</a></code> now reports which <code>rowData</code> columns it drops because their values vary within an aggregation group. (#55)</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.17.1" id="glyclean-0171">glyclean 0.17.1<a class="anchor" aria-label="anchor" href="#glyclean-0171"></a></h2>
 <div class="section level3">

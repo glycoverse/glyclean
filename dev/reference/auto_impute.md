@@ -24,8 +24,10 @@ auto_impute(exp, group_col = "group", seed = 123)
 
 - group_col:
 
-  The column name in sample_info for groups. Default is "group". Can be
-  NULL when no group information is available.
+  The column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  for groups. Default is "group". Can be NULL when no group information
+  is available.
 
 - seed:
 
@@ -56,8 +58,9 @@ The automatic strategy uses these defaults:
   [`impute_bpca()`](https://glycoverse.github.io/glyclean/dev/reference/impute_bpca.md)
   for glycoproteomics.
 
-Other experiment types use the glycoproteomics defaults as a
-conservative fallback.
+Plain `SummarizedExperiment` objects use
+[`impute_min_prob()`](https://glycoverse.github.io/glyclean/dev/reference/impute_min_prob.md)
+at every sample count.
 [`impute_sample_min()`](https://glycoverse.github.io/glyclean/dev/reference/impute_sample_min.md)
 and
 [`impute_half_sample_min()`](https://glycoverse.github.io/glyclean/dev/reference/impute_half_sample_min.md)

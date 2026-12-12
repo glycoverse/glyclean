@@ -17,10 +17,11 @@ auto_aggregate(exp, standardize_variable = TRUE, seed = 123)
 
 - exp:
 
-  A glycomics or glycoproteomics container: a
-  [`glyexp::GlycomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycomicSE.html),
-  [`glyexp::GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycoproteomicSE.html),
-  or legacy `glyexp_experiment` object.
+  A
+  [`glyexp::GlycomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycomicSE.html)
+  or
+  [`glyexp::GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycoproteomicSE.html)
+  object.
 
 - standardize_variable:
 

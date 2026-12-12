@@ -31,9 +31,11 @@ remove_rare(x, prop = NULL, n = NULL, by = NULL, strict = FALSE, min_n = NULL)
 
 - by:
 
-  Either a column name in `sample_info` (string) or a factor/vector
-  specifying group assignments for each sample. Missing value counts or
-  proportions will be calculated within each group.
+  Either a column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  (string) or a factor/vector specifying group assignments for each
+  sample. Missing value counts or proportions will be calculated within
+  each group.
 
 - strict:
 

@@ -27,7 +27,6 @@
 ## Aggregation
 
 - [`aggregate()`](https://glycoverse.github.io/glyclean/dev/reference/aggregate.md)
-  [`glyclean_aggregate(`*`<glyexp_experiment>`*`)`](https://glycoverse.github.io/glyclean/dev/reference/aggregate.md)
   [`glyclean_aggregate(`*`<default>`*`)`](https://glycoverse.github.io/glyclean/dev/reference/aggregate.md)
   : Aggregate Data
 

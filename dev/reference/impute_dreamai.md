@@ -30,9 +30,10 @@ impute_dreamai(
 
 - by:
 
-  Optional column name in `colData` (`sample_info` for legacy
-  experiments), or a grouping vector with one value per sample. Each
-  group is imputed separately.
+  Optional column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html),
+  or a grouping vector with one value per sample. Each group is imputed
+  separately.
 
 - method:
 

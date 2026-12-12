@@ -17,9 +17,6 @@ tibble:
 ``` r
 add_site_seq(exp, fasta = NULL, n_aa = 7, taxid = 9606)
 
-# S3 method for class 'glyexp_experiment'
-add_site_seq(exp, fasta = NULL, n_aa = 7, taxid = 9606)
-
 # Default S3 method
 add_site_seq(exp, fasta = NULL, n_aa = 7, taxid = 9606)
 ```

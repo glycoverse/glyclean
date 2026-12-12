@@ -35,13 +35,17 @@ auto_correct_batch_effect(
 
 - group_col:
 
-  The column name in sample_info for groups. Default is "group". Can be
-  NULL when no group information is available.
+  The column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  for groups. Default is "group". Can be NULL when no group information
+  is available.
 
 - batch_col:
 
-  The column name in sample_info for batches. Default is "batch". Can be
-  NULL when no batch information is available.
+  The column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  for batches. Default is "batch". Can be NULL when no batch information
+  is available.
 
 - prop_threshold:
 
@@ -74,5 +78,5 @@ for working domains and supported input scales.
 ``` r
 exp <- glyexp::real_experiment
 exp <- auto_correct_batch_effect(exp)
-#> ℹ Batch column batch not found in sample_info. Skipping batch correction.
+#> ℹ Batch column batch not found in `colData()`. Skipping batch correction.
 ```

@@ -15,14 +15,6 @@ adjust_protein(
   pro_scale = "raw"
 )
 
-# S3 method for class 'glyexp_experiment'
-adjust_protein(
-  exp,
-  pro_expr_mat,
-  method = c("ratio", "reg"),
-  pro_scale = "raw"
-)
-
 # Default S3 method
 adjust_protein(
   exp,

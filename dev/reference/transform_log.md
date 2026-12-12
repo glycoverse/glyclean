@@ -18,7 +18,7 @@ transform_log(x, base = 2)
   [`glyexp::GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycoproteomicSE.html),
   or
   [`SummarizedExperiment::SummarizedExperiment()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
-  object. Legacy `glyexp_experiment` objects are also supported.
+  object.
 
 - base:
 

@@ -29,9 +29,10 @@ impute_bpca(x, by = NULL, ..., seed = 123)
 
 - by:
 
-  Either a column name in `sample_info` (string) or a factor/vector
-  specifying group assignments for each sample. Used for grouping when
-  imputing missing values.
+  Either a column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  (string) or a factor/vector specifying group assignments for each
+  sample. Used for grouping when imputing missing values.
 
 - ...:
 

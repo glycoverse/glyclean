@@ -26,9 +26,11 @@ normalize_rlrma(x, by = NULL)
 
 - by:
 
-  Either a column name in `sample_info` (string) or a factor/vector
-  specifying group assignments for each sample. Optional. If provided,
-  the normalization will be performed within each group.
+  Either a column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  (string) or a factor/vector specifying group assignments for each
+  sample. Optional. If provided, the normalization will be performed
+  within each group.
 
 ## Value
 

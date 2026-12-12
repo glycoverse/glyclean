@@ -23,9 +23,10 @@ impute_min_prob(x, by = NULL, q = 0.01, tune.sigma = 1, ..., seed = 123)
 
 - by:
 
-  Either a column name in `sample_info` (string) or a factor/vector
-  specifying group assignments for each sample. Used for grouping when
-  imputing missing values.
+  Either a column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  (string) or a factor/vector specifying group assignments for each
+  sample. Used for grouping when imputing missing values.
 
 - q:
 

@@ -25,8 +25,9 @@ transform_clr(x, by = NULL, gamma = 0.1, group_scales = NULL, seed = 123)
 
 - by:
 
-  Either a column name in `sample_info` or a factor/vector with one
-  value per sample.
+  Either a column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  or a factor/vector with one value per sample.
 
 - gamma:
 
@@ -86,11 +87,10 @@ need filtering rather than imputation.
 
 ## Glycoproteomics
 
-For `GlycoproteomicSE` objects and legacy glycoproteomics experiments,
-each unique combination of `protein` and `protein_site` is treated as a
-separate composition. CLR centering is performed independently within
-each site. ALR is not supported for glycoproteomics; use
-`transform_clr()` or
+For `GlycoproteomicSE` objects, each unique combination of `protein` and
+`protein_site` is treated as a separate composition. CLR centering is
+performed independently within each site. ALR is not supported for
+glycoproteomics; use `transform_clr()` or
 [`auto_coda()`](https://glycoverse.github.io/glyclean/dev/reference/auto_coda.md),
 which always uses CLR. Both site identifiers must be present and
 non-missing. `by` continues to specify sample groups.

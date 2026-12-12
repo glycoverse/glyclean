@@ -154,15 +154,6 @@ as one "glycoform" can contain multiple "peptides".</p>
 <span>  seed <span class="op">=</span> <span class="fl">123</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># S3 method for class 'glyexp_experiment'</span></span>
-<span><span class="fu">glyclean_aggregate</span><span class="op">(</span></span>
-<span>  <span class="va">exp</span>,</span>
-<span>  to_level <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  standardize_variable <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  f <span class="op">=</span> <span class="va">sum</span>,</span>
-<span>  seed <span class="op">=</span> <span class="fl">123</span></span>
-<span><span class="op">)</span></span>
-<span></span>
 <span><span class="co"># Default S3 method</span></span>
 <span><span class="fu">glyclean_aggregate</span><span class="op">(</span></span>
 <span>  <span class="va">exp</span>,</span>
@@ -178,9 +169,7 @@ as one "glycoform" can contain multiple "peptides".</p>
 
 
 <dl><dt id="arg-exp">exp<a class="anchor" aria-label="anchor" href="#arg-exp"></a></dt>
-<dd><p>A glycomics or glycoproteomics container: a
-<code><a href="https://glycoverse.github.io/glyexp/reference/GlycomicSE.html" class="external-link">glyexp::GlycomicSE()</a></code>, <code><a href="https://glycoverse.github.io/glyexp/reference/GlycoproteomicSE.html" class="external-link">glyexp::GlycoproteomicSE()</a></code>, or legacy
-<code>glyexp_experiment</code> object.
+<dd><p>A <code><a href="https://glycoverse.github.io/glyexp/reference/GlycomicSE.html" class="external-link">glyexp::GlycomicSE()</a></code> or <code><a href="https://glycoverse.github.io/glyexp/reference/GlycoproteomicSE.html" class="external-link">glyexp::GlycoproteomicSE()</a></code> object.
 Ordinary scales (<code>raw</code>, <code>log</code>, <code>log2</code>, and <code>log10</code>) are converted internally
 to raw abundances for aggregation. <code>logx</code> is rejected.</p></dd>
 
