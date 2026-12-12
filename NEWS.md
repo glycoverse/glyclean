@@ -2,7 +2,7 @@
 
 ## Breaking changes
 
-* Preprocessing and quality control no longer accept `glyexp::experiment()` objects. Use `GlycomicSE` or `GlycoproteomicSE` for glyco-specific operations and `SummarizedExperiment` for general operations.
+* Preprocessing and quality control no longer accept `glyexp::experiment()` objects. Use `GlycomicSE` or `GlycoproteomicSE` for glyco-specific operations and `SummarizedExperiment` for general operations. (#58)
 
 ## New features and improvements
 
