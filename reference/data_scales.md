@@ -7,14 +7,14 @@ bases. `"logx"` denotes log-like coordinates whose original abundances
 cannot be recovered from scale metadata alone. Ordinary processing
 converts to the algorithm's working domain and restores the input scale.
 Filters return subsets of the original assay without a numeric round
-trip. These conventions apply to legacy experiments, glyco subclasses,
-and plain `SummarizedExperiment` objects wherever the operation supports
-them. Processing results from older `GlycomicSE` and `GlycoproteomicSE`
+trip. These conventions apply to glyco subclasses and plain
+`SummarizedExperiment` objects wherever the operation supports them.
+Processing results from older `GlycomicSE` and `GlycoproteomicSE`
 objects record an absent `scale` field as `"raw"` to satisfy current S4
 validity, including filters, skipped operations, and empty pipelines.
-The input is not modified. Legacy S3 and plain SE containers retain an
-absent `scale` field when no scale change is required. Read-only QC and
-history access do not modify metadata.
+The input is not modified. Plain SE containers retain an absent `scale`
+field when no scale change is required. Read-only QC and history access
+do not modify metadata.
 
 ## Working domains
 
@@ -26,10 +26,10 @@ history access do not modify metadata.
   removed. A sum over an all-missing group is zero, represented as
   `-Inf` on ordinary log scales.
 
-- Log2 abundance: loess and robust-regression normalization; KNN, BPCA,
-  PPCA, SVD and MinProb imputation; rank abundance, intensity boxplots,
-  RLE, PCA and replicate scatter plots. RLE subtracts the row median in
-  this working domain.
+- Log2 abundance is the working scale for loess and robust-regression
+  normalization and for KNN, BPCA, PPCA, SVD, MinProb and DreamAI
+  imputation. Rank abundance, intensity boxplots, RLE, PCA and replicate
+  scatter plots also use this domain. RLE subtracts the row median.
 
 Batch detection and correction both use `log2(raw + 1e-6)`. Correction
 reverses this offset and truncates negative corrected abundances to zero
@@ -49,12 +49,12 @@ coordinates directly, including legitimate negative values and zeros. No
 logarithm, exponentiation, pseudocount, or automatic CLR recentering is
 applied.
 
-`logx` supports quantile, loess and robust-regression normalization;
-KNN, BPCA, PPCA, SVD, MissForest and sample-minimum imputation;
-missingness and constant-variable filters; batch detection/correction;
-missingness, intensity, RLE, PCA and replicate plots; and annotation.
-Suitability of each model for particular CoDA or VSN coordinates still
-depends on the data.
+`logx` supports quantile, loess and robust-regression normalization and
+KNN, BPCA, PPCA, SVD, MissForest, DreamAI and sample-minimum imputation.
+It also supports missingness and constant-variable filters, batch
+detection and correction, missingness, intensity, RLE, PCA and replicate
+plots, and annotation. Suitability of each model for particular CoDA or
+VSN coordinates still depends on the data.
 
 Operations requiring recoverable abundances reject `logx`: total-area,
 median, absolute-median and median-quotient normalization; half-minimum

@@ -28,8 +28,6 @@ sequence:
 
 - [`aggregate()`](https://glycoverse.github.io/glyclean/reference/aggregate.md)
 
-- [`auto_normalize()`](https://glycoverse.github.io/glyclean/reference/auto_normalize.md)
-
 - [`auto_correct_batch_effect()`](https://glycoverse.github.io/glyclean/reference/auto_correct_batch_effect.md)
 
 ## Usage
@@ -60,13 +58,17 @@ auto_clean(
 
 - group_col:
 
-  The column name in sample_info for groups. Default is "group". Can be
-  NULL when no group information is available.
+  The column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  for groups. Default is "group". Can be NULL when no group information
+  is available.
 
 - batch_col:
 
-  The column name in sample_info for batches. Default is "batch". Can be
-  NULL when no batch information is available.
+  The column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  for batches. Default is "batch". Can be NULL when no batch information
+  is available.
 
 - remove_preset:
 
@@ -153,17 +155,13 @@ auto_clean(exp)
 #> 
 #> ── Aggregating data ──
 #> 
+#> ℹ Aggregation dropped the following `rowData` columns: peptide and
+#>   peptide_site.
 #> ✔ Aggregation completed.
-#> 
-#> ── Normalizing data again ──
-#> 
-#> ℹ Normalization method: `normalize_median()`
-#> ℹ Reason: default for "glycoproteomics".
-#> ✔ Normalization completed.
 #> 
 #> ── Correcting batch effects ──
 #> 
-#> ℹ Batch column batch not found in sample_info. Skipping batch correction.
+#> ℹ Batch column batch not found in `colData()`. Skipping batch correction.
 #> ✔ Batch correction completed.
 #> 
 #> ── GlycoproteomicSE ────────────────────────────────────────────────────────────

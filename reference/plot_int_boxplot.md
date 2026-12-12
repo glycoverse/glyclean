@@ -22,7 +22,8 @@ plot_int_boxplot(exp, by = NULL)
 
 - by:
 
-  Grouping variable for samples. Can be a column name in `sample_info`
+  Grouping variable for samples. Can be a column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
   or a vector/factor with length equal to the number of samples. When
   provided, samples are grouped along the x-axis and boxplots are
   colored by group.

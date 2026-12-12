@@ -128,17 +128,18 @@ clean_exp <- auto_clean(exp)
 #> 
 #> ── Aggregating data ──
 #> 
+#> ℹ Aggregation dropped the following `rowData` columns: peptide and
+#>   peptide_site.
 #> ✔ Aggregation completed.
 #> 
-#> ── Normalizing data again ──
 #> 
-#> ℹ Normalization method: `normalize_median()`
-#> ℹ Reason: default for "glycoproteomics".
-#> ✔ Normalization completed.
 #> 
 #> ── Correcting batch effects ──
 #> 
+#> 
+#> 
 #> ℹ Batch effects detected in "2.5%" of variables (<= "30.0%"). Skipping batch correction.
+#> 
 #> ✔ Batch correction completed.
 ```
 
@@ -157,11 +158,10 @@ does. Here is a simplified version of the function:
 auto_clean <- function(exp, ...) {
   # ... are other arguments, see documentation for more details
   if (glyexp::is_glycoproteomic_se(exp)) {
-    exp <- auto_normalize(exp, ...)
     exp <- auto_remove(exp, ...)
+    exp <- auto_normalize(exp, ...)
     exp <- auto_impute(exp, ...)
     exp <- glyclean::aggregate(exp)
-    exp <- auto_normalize(exp, ...)
     exp <- auto_correct_batch_effect(exp, ...)
   } else if (glyexp::is_glycomic_se(exp)) {
     exp <- auto_remove(exp, ...)
@@ -176,9 +176,7 @@ auto_clean <- function(exp, ...) {
 }
 ```
 
-As you can see,
-[`auto_clean()`](https://glycoverse.github.io/glyclean/reference/auto_clean.md)
-calls the following functions in sequence:
+The two pipelines use the following functions:
 
 - [`auto_normalize()`](https://glycoverse.github.io/glyclean/reference/auto_normalize.md):
   Automatically normalize the data
@@ -223,6 +221,8 @@ clean_exp <- exp |>
 #> ℹ Reason: default for "glycoproteomics".
 #> ℹ Imputation method: `impute_min_prob()`
 #> ℹ Reason: default for "glycoproteomics" with n_samples < 30.
+#> ℹ Aggregation dropped the following `rowData` columns: peptide and
+#>   peptide_site.
 ```
 
 ## Input scales
@@ -350,11 +350,27 @@ choosing an imputation method.
 | [`impute_half_sample_min()`](https://glycoverse.github.io/glyclean/reference/impute_half_sample_min.md) | Half of sample minimum | Conservative approach |
 | [`impute_min_prob()`](https://glycoverse.github.io/glyclean/reference/impute_min_prob.md) | Probabilistic minimum | Medium datasets |
 | [`impute_miss_forest()`](https://glycoverse.github.io/glyclean/reference/impute_miss_forest.md) | Random Forest ML | Large datasets |
+| [`impute_dreamai()`](https://glycoverse.github.io/glyclean/reference/impute_dreamai.md) | Mean of selected DreamAI methods | Combining estimates from several models |
 | [`impute_bpca()`](https://glycoverse.github.io/glyclean/reference/impute_bpca.md) | Bayesian PCA | High correlation structure |
 | [`impute_ppca()`](https://glycoverse.github.io/glyclean/reference/impute_ppca.md) | Probabilistic PCA | Linear relationships |
 | [`impute_sw_knn()`](https://glycoverse.github.io/glyclean/reference/impute_sw_knn.md) | K-nearest neighbors (Sample-wise) | Local similarity patterns |
 | [`impute_fw_knn()`](https://glycoverse.github.io/glyclean/reference/impute_fw_knn.md) | K-nearest neighbors (Feature-wise) | Local similarity patterns |
 | [`impute_svd()`](https://glycoverse.github.io/glyclean/reference/impute_svd.md) | Singular value decomposition | High correlation structure |
+
+Ma W, Kim S, Chowdhury S, et al. described the six-method ensemble in
+[*DreamAI: algorithm for the imputation of proteomics data* (bioRxiv,
+2021)](https://doi.org/10.1101/2020.07.21.214205). To use
+[`impute_dreamai()`](https://glycoverse.github.io/glyclean/reference/impute_dreamai.md),
+install DreamAI from the [original WangLab-MSSM/DreamAI
+repository](https://github.com/WangLab-MSSM/DreamAI). DreamAI also
+requires `devtools` and Bioconductor’s `impute` at run time.
+
+``` r
+
+install.packages(c("devtools", "BiocManager"))
+BiocManager::install("impute")
+devtools::install_github("WangLab-MSSM/DreamAI/Code")
+```
 
 For demonstration, let’s use the simple zero imputation:
 
@@ -386,6 +402,8 @@ to:
 ``` r
 
 aggregated_exp <- glyclean::aggregate(imputed_exp, to_level = "gf")
+#> ℹ Aggregation dropped the following `rowData` columns: peptide, peptide_site,
+#>   and glycan_structure.
 ```
 
 You can normalize again after aggregation to account for changes in the
@@ -545,6 +563,8 @@ compare the result:
 identical(apply_pipeline(exp, history), clean_exp)
 #> ℹ Removed 18 of 4262 (0.42%) variables.
 #> ℹ Removed 6 of 4244 (0.14%) variables.
+#> ℹ Aggregation dropped the following `rowData` columns: peptide and
+#>   peptide_site.
 #> [1] TRUE
 ```
 

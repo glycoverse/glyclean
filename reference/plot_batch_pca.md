@@ -23,8 +23,9 @@ plot_batch_pca(exp, batch_col = "batch")
 
 - batch_col:
 
-  Column name in `sample_info`, or a factor/vector with length equal to
-  the number of samples.
+  Column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html),
+  or a factor/vector with length equal to the number of samples.
 
 ## Value
 

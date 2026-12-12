@@ -23,7 +23,8 @@ plot_cv_dent(exp, by = NULL)
 
 - by:
 
-  Grouping variable for samples. Can be a column name in `sample_info`
+  Grouping variable for samples. Can be a column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
   or a vector/factor with length equal to the number of samples. When
   provided, CVs are computed within each group and densities are shown
   with different fills.

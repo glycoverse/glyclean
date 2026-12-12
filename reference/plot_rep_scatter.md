@@ -23,8 +23,10 @@ plot_rep_scatter(exp, rep_col, n_pairs = 9, seed = 123)
 
 - rep_col:
 
-  Column name in `sample_info` used to define replicate groups. Samples
-  with the same value in this column are treated as replicates (e.g.
+  Column name in
+  [`colData()`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)
+  used to define replicate groups. Samples with the same value in this
+  column are treated as replicates (e.g.
   `c("A", "A", "A", "B", "B", "B")` indicates three replicates for
   sample A and three for sample B).
 
