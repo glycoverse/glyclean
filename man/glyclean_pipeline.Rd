@@ -38,8 +38,8 @@ fields: \code{function} (the function object) and \code{parameters} (a named lis
 Use \code{step[["function"]]} to inspect the function. Pipelines are ordinary
 lists, not callable functions: use \code{apply_pipeline(exp, pipeline)}.
 
-Successful processing calls append to \code{metadata(exp)$pipeline} (or
-\code{exp$meta_data$pipeline} for legacy experiments). Automatic operations record
+Successful processing calls append to \code{metadata(exp)$pipeline}.
+Automatic operations record
 the concrete operations they execute. QC summaries and plots do not modify
 history. Applying even an empty pipeline fills absent \code{scale} metadata with
 \code{"raw"} in older glyco SE results, without modifying the input. The experiment

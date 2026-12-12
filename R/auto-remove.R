@@ -13,7 +13,7 @@
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
 #' @param preset One of "simple", "discovery", or "biomarker".
 #'   Default "discovery" if group information is available, otherwise "simple".
-#' @param group_col The column name in sample_info for groups. Default is "group".
+#' @param group_col The column name in `colData()` for groups. Default is "group".
 #'   Can be NULL when no group information is available.
 #'
 #' @returns The filtered input container, with its class preserved.
@@ -40,12 +40,8 @@ auto_remove <- function(
   exp_filtered <- exp
   if (has_group && is.factor(sample_info[[group_col]])) {
     sample_info[[group_col]] <- droplevels(sample_info[[group_col]])
-    if (methods::is(exp_filtered, "SummarizedExperiment")) {
-      SummarizedExperiment::colData(exp_filtered)[[group_col]] <-
-        sample_info[[group_col]]
-    } else {
-      exp_filtered$sample_info <- sample_info
-    }
+    SummarizedExperiment::colData(exp_filtered)[[group_col]] <-
+      sample_info[[group_col]]
   }
 
   use_group_col <- if (has_group) group_col else NULL
@@ -103,12 +99,9 @@ auto_remove <- function(
   metadata$pipeline <- get_pipeline(exp_filtered)
   # The filtering functions already preserve row positions. Do not subset the
   # original again by names, which may be absent or duplicated in an SE.
-  if (methods::is(exp_filtered, "SummarizedExperiment")) {
-    SummarizedExperiment::colData(exp_filtered) <- SummarizedExperiment::colData(exp)
-    S4Vectors::metadata(exp_filtered) <- metadata
-  } else {
-    exp_filtered$sample_info <- exp$sample_info
-    exp_filtered$meta_data <- metadata
-  }
+  SummarizedExperiment::colData(exp_filtered) <- SummarizedExperiment::colData(
+    exp
+  )
+  S4Vectors::metadata(exp_filtered) <- metadata
   exp_filtered
 }

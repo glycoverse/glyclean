@@ -134,31 +134,6 @@ test_that("glycomics aggregation supports composition and structure levels", {
   )
 })
 
-test_that("glycomics aggregation supports legacy experiments", {
-  se <- aggregation_glycomic_se()
-  exp <- suppressWarnings(
-    glyexp::experiment(
-      SummarizedExperiment::assay(se),
-      sample_info = tibble::as_tibble(
-        SummarizedExperiment::colData(se),
-        rownames = "sample"
-      ),
-      var_info = tibble::as_tibble(
-        SummarizedExperiment::rowData(se),
-        rownames = "variable"
-      ),
-      exp_type = "glycomics",
-      glycan_type = "N"
-    )
-  )
-
-  result <- aggregate(exp, standardize_variable = FALSE)
-
-  expect_s3_class(result, "glyexp_experiment")
-  expect_identical(result$meta_data$exp_type, "glycomics")
-  expect_equal(nrow(result$expr_mat), 3L)
-})
-
 test_that("aggregation levels must match the experiment type", {
   expect_snapshot(
     aggregate(
@@ -267,12 +242,7 @@ test_that("aggregating from glycoforms without structures to glycoforms with str
 
 test_that("custom aggregation works across supported containers", {
   se <- aggregation_glycomic_se()
-  legacy <- suppressWarnings(glyexp::from_se(
-    se,
-    exp_type = "glycomics",
-    glycan_type = "N"
-  ))
-  for (exp in list(se, legacy, complex_exp())) {
+  for (exp in list(se, complex_exp())) {
     level <- if (inherits(exp, "GlycoproteomicSE")) "gf" else "g"
     input <- .get_expr_mat(exp)
     groups <- if (level == "gf") {

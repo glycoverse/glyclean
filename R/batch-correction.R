@@ -26,9 +26,9 @@
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
 #' @param batch Either a factor/character vector specifying batch assignments for each sample,
-#'   or a string specifying the column name in `sample_info`. Defaults to "batch".
+#'   or a string specifying the column name in `colData()`. Defaults to "batch".
 #' @param group Either a factor/character vector specifying group assignments for each sample,
-#'   or a string specifying the column name in `sample_info`.
+#'   or a string specifying the column name in `colData()`.
 #'   If provided, it will be used as a covariate in the batch correction model.
 #'   This is useful when you have an unbalanced design.
 #'   Default to NULL.
@@ -82,7 +82,7 @@ correct_batch_effect <- function(
     )
     if (is.null(batch_group_info)) {
       cli::cli_alert_info(
-        "No batch information found in column '{batch}' of sample_info. Returning original experiment unchanged."
+        "No batch information found in column '{batch}' of `colData()`. Returning original experiment unchanged."
       )
       return(x)
     }
@@ -121,9 +121,9 @@ correct_batch_effect <- function(
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
 #' @param batch Either a factor/character vector specifying batch assignments for each sample,
-#'   or a string specifying the column name in `sample_info`. Defaults to "batch".
+#'   or a string specifying the column name in `colData()`. Defaults to "batch".
 #' @param group Either a factor/character vector specifying group assignments for each sample,
-#'   or a string specifying the column name in `sample_info`.
+#'   or a string specifying the column name in `colData()`.
 #'   If provided, it will be used as a covariate in the ANOVA model.
 #'   This is useful when you have an unbalanced design.
 #'   Default to NULL.

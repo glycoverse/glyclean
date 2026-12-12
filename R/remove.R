@@ -9,7 +9,7 @@
 #' Defaults to 0.5.
 #' @param n The number of missing values to use as a threshold.
 #' An alternative to `prop`.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample.
 #' Missing value counts or proportions will be calculated within each group.
 #' @param strict Works with `by`. If `FALSE`, remove a variable only if
@@ -467,7 +467,7 @@ remove_low_cv <- function(x, cv_cutoff = 0, by = NULL, strict = FALSE) {
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` (string) or a vector specifying group assignments for each sample.
+#' @param by Either a column name in `colData()` (string) or a vector specifying group assignments for each sample.
 #' @param strict If `FALSE`, remove a variable only if it is constant in all groups.
 #'   If `TRUE`, remove a variable if it is constant in any group. Defaults to FALSE.
 #'
@@ -501,7 +501,7 @@ remove_constant <- function(x, by = NULL, strict = FALSE) {
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
 #' @param percentile The percentile for median expression values.
 #'   Defaults to 0.05, i.e., the 5% lowest median expression values will be removed.
-#' @param by Either a column name in `sample_info` (string) or a vector specifying group assignments for each sample.
+#' @param by Either a column name in `colData()` (string) or a vector specifying group assignments for each sample.
 #' @param strict If `FALSE`, remove a variable only if it passes the abundance thresholds in all groups.
 #'   If `TRUE`, remove a variable if it passes the abundance thresholds in any group. Defaults to FALSE.
 #'
@@ -640,12 +640,12 @@ remove_low_expr <- function(x, percentile = 0.05, by = NULL, strict = FALSE) {
 
 #' Filter an Experiment
 #'
-#' @param x An `glyexp_experiment` object.
+#' @param x A `SummarizedExperiment` object.
 #' @param by The `by` parameter for `remove_xxx()` functions.
 #' @param strict The `strict` parameter for `remove_xxx()` functions.
 #' @param filter_mat_fun A function to filter the expression matrix.
 #' @param ... Additional arguments to pass to `filter_mat_fun`.
-#' @returns A modified `glyexp_experiment` object.
+#' @returns A modified `SummarizedExperiment` object.
 #' @noRd
 .filter_exp <- function(
   x,
@@ -678,11 +678,6 @@ remove_low_expr <- function(x, percentile = 0.05, by = NULL, strict = FALSE) {
   rownames(work_mat) <- row_keys
   selected <- filter_mat_fun(work_mat, by_values, strict, ...)
   keep <- match(rownames(selected), row_keys)
-  if (inherits(x, "glyexp_experiment")) {
-    x$expr_mat <- expr_mat[keep, , drop = FALSE]
-    x$var_info <- x$var_info[keep, , drop = FALSE]
-    return(x)
-  }
   # Subset the original object to preserve values, annotations and dimnames.
   x[keep, , drop = FALSE]
 }

@@ -21,9 +21,9 @@
 #' - [auto_correct_batch_effect()]
 #'
 #' @param exp A [glyexp::GlycomicSE()] or [glyexp::GlycoproteomicSE()] object.
-#' @param group_col The column name in sample_info for groups. Default is "group".
+#' @param group_col The column name in `colData()` for groups. Default is "group".
 #'   Can be NULL when no group information is available.
-#' @param batch_col The column name in sample_info for batches. Default is "batch".
+#' @param batch_col The column name in `colData()` for batches. Default is "batch".
 #'   Can be NULL when no batch information is available.
 #' @param remove_preset The preset for removing variables. Default is "discovery".
 #'   Available presets:

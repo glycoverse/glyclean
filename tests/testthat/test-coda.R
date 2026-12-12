@@ -140,9 +140,9 @@ test_that("transform_clr errors on missing values and negative entries", {
 })
 
 test_that("transform_clr errors on unsupported input", {
-  expect_error(transform_clr(matrix(1:6, nrow = 2)), "glyexp_experiment")
-  expect_error(transform_clr(1), "glyexp_experiment")
-  expect_error(transform_clr("string"), "glyexp_experiment")
+  expect_error(transform_clr(matrix(1:6, nrow = 2)), "SummarizedExperiment")
+  expect_error(transform_clr(1), "SummarizedExperiment")
+  expect_error(transform_clr("string"), "SummarizedExperiment")
 })
 
 test_that("transform_alr works with GlycomicSE input", {
@@ -312,9 +312,9 @@ test_that("transform_alr errors on negative values", {
 })
 
 test_that("transform_alr errors on unsupported input", {
-  expect_error(transform_alr(matrix(1:6, nrow = 2)), "glyexp_experiment")
-  expect_error(transform_alr(1), "glyexp_experiment")
-  expect_error(transform_alr("string"), "glyexp_experiment")
+  expect_error(transform_alr(matrix(1:6, nrow = 2)), "SummarizedExperiment")
+  expect_error(transform_alr(1), "SummarizedExperiment")
+  expect_error(transform_alr("string"), "SummarizedExperiment")
 })
 
 test_that("ALR reference subtraction and uncertainty stay on the log2 scale", {

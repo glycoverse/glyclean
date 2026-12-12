@@ -2,17 +2,12 @@ scale_reader_inputs <- function() {
   list(
     simple_exp(4, 6),
     simple_glycoproteomic_exp(4, 6),
-    plain_se(simple_exp(4, 6)),
-    legacy_exp(4, 6)
+    plain_se(simple_exp(4, 6))
   )
 }
 
 scale_reader_metadata <- function(x, metadata) {
-  if (inherits(x, "glyexp_experiment")) {
-    x$meta_data <- metadata
-  } else {
-    S4Vectors::metadata(x) <- metadata
-  }
+  S4Vectors::metadata(x) <- metadata
   x
 }
 

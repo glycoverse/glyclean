@@ -10,7 +10,7 @@ auto_coda(x, by = NULL, gamma = 0.1, group_scales = NULL, seed = 123)
 \item{x}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}}, \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}}, or
 \code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object.}
 
-\item{by}{Either a column name in \code{sample_info} or a factor/vector with one
+\item{by}{Either a column name in \code{colData()} or a factor/vector with one
 value per sample.}
 
 \item{gamma}{Standard deviation of the scale-uncertainty model on the \code{log2}
@@ -66,7 +66,7 @@ filtering rather than imputation.
 }
 
 \section{Glycoproteomics}{
-For \code{GlycoproteomicSE} objects and legacy glycoproteomics experiments, each
+For \code{GlycoproteomicSE} objects, each
 unique combination of \code{protein} and \code{protein_site} is treated as a separate
 composition. CLR centering is performed independently within each site.
 ALR is not supported for glycoproteomics; use \code{transform_clr()} or

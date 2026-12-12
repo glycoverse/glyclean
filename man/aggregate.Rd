@@ -2,19 +2,10 @@
 % Please edit documentation in R/aggregate.R
 \name{aggregate}
 \alias{aggregate}
-\alias{glyclean_aggregate.glyexp_experiment}
 \alias{glyclean_aggregate.default}
 \title{Aggregate Data}
 \usage{
 aggregate(
-  exp,
-  to_level = NULL,
-  standardize_variable = TRUE,
-  f = sum,
-  seed = 123
-)
-
-\method{glyclean_aggregate}{glyexp_experiment}(
   exp,
   to_level = NULL,
   standardize_variable = TRUE,
@@ -31,9 +22,7 @@ aggregate(
 )
 }
 \arguments{
-\item{exp}{A glycomics or glycoproteomics container: a
-\code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}}, \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}}, or legacy
-\code{glyexp_experiment} object.
+\item{exp}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}} or \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}} object.
 Ordinary scales (\code{raw}, \code{log}, \code{log2}, and \code{log10}) are converted internally
 to raw abundances for aggregation. \code{logx} is rejected.}
 

@@ -19,10 +19,10 @@ auto_clean(
 \arguments{
 \item{exp}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}} or \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}} object.}
 
-\item{group_col}{The column name in sample_info for groups. Default is "group".
+\item{group_col}{The column name in \code{colData()} for groups. Default is "group".
 Can be NULL when no group information is available.}
 
-\item{batch_col}{The column name in sample_info for batches. Default is "batch".
+\item{batch_col}{The column name in \code{colData()} for batches. Default is "batch".
 Can be NULL when no batch information is available.}
 
 \item{remove_preset}{The preset for removing variables. Default is "discovery".

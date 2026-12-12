@@ -30,23 +30,6 @@ add_site_seq <- function(exp, fasta = NULL, n_aa = 7, taxid = 9606) {
   UseMethod("add_site_seq")
 }
 
-#' @rdname add_site_seq
-#' @export
-add_site_seq.glyexp_experiment <- function(
-  exp,
-  fasta = NULL,
-  n_aa = 7,
-  taxid = 9606
-) {
-  .add_site_seq_experiment(
-    exp,
-    fasta = fasta,
-    n_aa = n_aa,
-    taxid = taxid,
-    error_call = quote(add_site_seq())
-  )
-}
-
 #' @seealso [data_scales] for working domains and supported input scales.
 #' @export
 #' @noRd
@@ -87,7 +70,7 @@ add_site_seq.GlycoproteomicSE <- function(
 #' @export
 add_site_seq.default <- function(exp, fasta = NULL, n_aa = 7, taxid = 9606) {
   cli::cli_abort(c(
-    "{.arg exp} must be a {.cls glyexp_experiment} object or a {.cls GlycoproteomicSE} object.",
+    "{.arg exp} must be a {.cls GlycoproteomicSE} object.",
     "x" = "Got {.cls {class(exp)}}."
   ))
 }

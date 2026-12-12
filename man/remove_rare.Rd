@@ -17,7 +17,7 @@ Defaults to 0.5.}
 \item{n}{The number of missing values to use as a threshold.
 An alternative to \code{prop}.}
 
-\item{by}{Either a column name in \code{sample_info} (string) or a factor/vector
+\item{by}{Either a column name in \code{colData()} (string) or a factor/vector
 specifying group assignments for each sample.
 Missing value counts or proportions will be calculated within each group.}
 

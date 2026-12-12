@@ -10,7 +10,7 @@ plot_batch_pca(exp, batch_col = "batch")
 \item{exp}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}}, \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}}, or
 \code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object.}
 
-\item{batch_col}{Column name in \code{sample_info}, or a factor/vector with length
+\item{batch_col}{Column name in \code{colData()}, or a factor/vector with length
 equal to the number of samples.}
 }
 \value{

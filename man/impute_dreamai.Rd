@@ -16,8 +16,8 @@ impute_dreamai(
 \item{x}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}}, \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}}, or
 \code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object.}
 
-\item{by}{Optional column name in \code{colData} (\code{sample_info} for legacy
-experiments), or a grouping vector with one value per sample. Each
+\item{by}{Optional column name in \code{colData()}, or a grouping vector
+with one value per sample. Each
 group is imputed separately.}
 
 \item{method}{Character vector of DreamAI methods to include in the ensemble.

@@ -25,7 +25,7 @@
     Code
       result <- auto_correct_batch_effect(exp, batch_col = "batch")
     Message
-      i Batch column batch not found in sample_info. Skipping batch correction.
+      i Batch column batch not found in `colData()`. Skipping batch correction.
 
 # auto_correct_batch_effect uses group information
 

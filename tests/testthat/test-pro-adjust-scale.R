@@ -1,24 +1,11 @@
 protein_scale_fixture <- function(
   scale = "raw",
-  legacy = FALSE,
   gp = c(0.2, 0.5, 2, 4, NA, 7),
   pro = c(0.1, 2, 3, 0.4, 8, 6)
 ) {
   x <- simple_glycoproteomic_exp(2, length(gp))
   gp <- rbind(gp, rev(gp) * 2)
   dimnames(gp) <- dimnames(SummarizedExperiment::assay(x))
-  if (legacy) {
-    x <- withr::with_options(
-      list(lifecycle_verbosity = "quiet"),
-      glyexp::experiment(
-        gp,
-        sample_info = legacy_sample_info(x),
-        var_info = legacy_var_info(x),
-        exp_type = "glycoproteomics",
-        glycan_type = "N"
-      )
-    )
-  }
   metadata <- .get_container_metadata(x)
   metadata$scale <- scale
   metadata$custom <- "preserved"
@@ -72,121 +59,101 @@ test_that("raw defaults retain historical formulas and positional methods", {
   )
 })
 
-test_that("ordinary input scales agree independently for SE and legacy inputs", {
+test_that("protein and glycopeptide input scales vary independently", {
   scales <- c("raw", "log", "log2", "log10")
-  for (legacy in c(FALSE, TRUE)) {
-    for (method in c("ratio", "reg")) {
-      raw <- protein_scale_fixture(legacy = legacy)
-      expected <- .get_expr_mat(adjust_protein(raw$exp, raw$pro, method))
-      for (scale in scales) {
-        for (pro_scale in scales) {
-          d <- protein_scale_fixture(scale, legacy)
-          pro <- protein_encode(d$pro, pro_scale)
-          # Reordered protein rows and samples must still align by name.
-          pro <- pro[2:1, 6:1, drop = FALSE]
-          result <- adjust_protein(d$exp, pro, method, pro_scale)
-          expect_equal(
-            protein_decode(.get_expr_mat(result), scale),
-            expected,
-            tolerance = 1e-10
-          )
-          expect_identical(.get_container_metadata(result)$scale, scale)
-          expect_identical(.get_container_metadata(result)$custom, "preserved")
-          expect_identical(class(result), class(d$exp))
-          expect_equal(.get_var_info(result), .get_var_info(d$exp))
-          expect_equal(.get_sample_info(result), .get_sample_info(d$exp))
-        }
+  for (method in c("ratio", "reg")) {
+    raw <- protein_scale_fixture()
+    expected <- .get_expr_mat(adjust_protein(raw$exp, raw$pro, method))
+    for (scale in scales) {
+      for (pro_scale in scales) {
+        d <- protein_scale_fixture(scale)
+        pro <- protein_encode(d$pro, pro_scale)
+        # Reordered protein rows and samples must still align by name.
+        pro <- pro[2:1, 6:1, drop = FALSE]
+        result <- adjust_protein(d$exp, pro, method, pro_scale)
+        expect_equal(
+          protein_decode(.get_expr_mat(result), scale),
+          expected,
+          tolerance = 1e-10
+        )
+        expect_identical(.get_container_metadata(result)$scale, scale)
+        expect_identical(.get_container_metadata(result)$custom, "preserved")
+        expect_identical(class(result), class(d$exp))
+        expect_equal(.get_var_info(result), .get_var_info(d$exp))
+        expect_equal(.get_sample_info(result), .get_sample_info(d$exp))
       }
     }
   }
 })
 
 test_that("absent experiment scale defaults to raw in protein adjustment", {
-  for (legacy in c(FALSE, TRUE)) {
-    d <- protein_scale_fixture(legacy = legacy)
-    x <- d$exp
-    metadata <- .get_container_metadata(x)
-    metadata$scale <- NULL
-    if (legacy) {
-      x$meta_data <- metadata
-    } else {
-      S4Vectors::metadata(x) <- metadata
+  d <- protein_scale_fixture()
+  x <- d$exp
+  metadata <- .get_container_metadata(x)
+  metadata$scale <- NULL
+  S4Vectors::metadata(x) <- metadata
+  x <- unserialize(serialize(x, NULL))
+  for (method in c("ratio", "reg")) {
+    for (pro_scale in c("raw", "log", "log2", "log10")) {
+      pro <- protein_encode(d$pro, pro_scale)
+      expected <- adjust_protein(d$exp, pro, method, pro_scale)
+      result <- adjust_protein(x, pro, method, pro_scale)
+      expect_equal(.get_expr_mat(result), .get_expr_mat(expected))
+      expect_identical(class(result), class(x))
+      expect_identical(.get_scale(result), "raw")
+      expect_identical(.get_container_metadata(result)$scale, "raw")
+      expect_true(methods::validObject(result))
+      expect_identical(.get_container_metadata(result)$custom, "preserved")
+      expect_identical(apply_pipeline(x, get_pipeline(result)), result)
     }
-    x <- unserialize(serialize(x, NULL))
-    for (method in c("ratio", "reg")) {
-      for (pro_scale in c("raw", "log", "log2", "log10")) {
-        pro <- protein_encode(d$pro, pro_scale)
-        expected <- adjust_protein(d$exp, pro, method, pro_scale)
-        result <- adjust_protein(x, pro, method, pro_scale)
-        expect_equal(.get_expr_mat(result), .get_expr_mat(expected))
-        expect_identical(class(result), class(x))
-        expect_identical(.get_scale(result), "raw")
-        if (legacy) {
-          expect_false("scale" %in% names(.get_container_metadata(result)))
-        } else {
-          expect_identical(.get_container_metadata(result)$scale, "raw")
-          expect_true(methods::validObject(result))
-        }
-        expect_identical(.get_container_metadata(result)$custom, "preserved")
-        expect_identical(apply_pipeline(x, get_pipeline(result)), result)
-      }
-    }
-    expect_identical(.get_container_metadata(x), metadata)
   }
+  expect_identical(.get_container_metadata(x), metadata)
 })
 
 test_that("protein adjustment rejects explicit invalid experiment scales", {
-  for (legacy in c(FALSE, TRUE)) {
-    d <- protein_scale_fixture(legacy = legacy)
-    for (scale in list(
-      NULL,
-      character(),
-      NA_character_,
-      "invalid",
-      2,
-      c("raw", "log2"),
-      list("raw")
-    )) {
-      x <- d$exp
-      metadata <- .get_container_metadata(x)
-      # List subassignment retains the field even when its value is NULL.
-      metadata["scale"] <- list(scale)
-      if (legacy) {
-        x$meta_data <- metadata
-      } else {
-        S4Vectors::metadata(x) <- metadata
-      }
-      for (method in c("ratio", "reg")) {
-        expect_error(adjust_protein(x, d$pro, method), "scale|choices|element")
-      }
+  d <- protein_scale_fixture()
+  for (scale in list(
+    NULL,
+    character(),
+    NA_character_,
+    "invalid",
+    2,
+    c("raw", "log2"),
+    list("raw")
+  )) {
+    x <- d$exp
+    metadata <- .get_container_metadata(x)
+    # List subassignment retains the field even when its value is NULL.
+    metadata["scale"] <- list(scale)
+    S4Vectors::metadata(x) <- metadata
+    for (method in c("ratio", "reg")) {
+      expect_error(adjust_protein(x, d$pro, method), "scale|choices|element")
     }
   }
 })
 
 test_that("pipeline stores the supplied protein representation and replays it", {
-  for (legacy in c(FALSE, TRUE)) {
-    for (method in c("ratio", "reg")) {
-      d <- protein_scale_fixture("log10", legacy)
-      pro <- log2(d$pro)
-      manual <- adjust_protein(d$exp, pro, method, "log2")
-      pipeline <- unserialize(serialize(get_pipeline(manual), NULL))
-      expect_identical(pipeline[[1]]$parameters$pro_expr_mat, pro)
-      expect_identical(pipeline[[1]]$parameters$pro_scale, "log2")
-      replay <- apply_pipeline(d$exp, pipeline)
-      recipe <- apply_pipeline(
-        d$exp,
-        glyclean_pipeline(
-          adjust_protein(
-            pro_expr_mat = pro,
-            method = method,
-            pro_scale = "log2"
-          )
+  for (method in c("ratio", "reg")) {
+    d <- protein_scale_fixture("log10")
+    pro <- log2(d$pro)
+    manual <- adjust_protein(d$exp, pro, method, "log2")
+    pipeline <- unserialize(serialize(get_pipeline(manual), NULL))
+    expect_identical(pipeline[[1]]$parameters$pro_expr_mat, pro)
+    expect_identical(pipeline[[1]]$parameters$pro_scale, "log2")
+    replay <- apply_pipeline(d$exp, pipeline)
+    recipe <- apply_pipeline(
+      d$exp,
+      glyclean_pipeline(
+        adjust_protein(
+          pro_expr_mat = pro,
+          method = method,
+          pro_scale = "log2"
         )
       )
-      expect_equal(.get_expr_mat(replay), .get_expr_mat(manual))
-      expect_equal(.get_expr_mat(recipe), .get_expr_mat(manual))
-      expect_identical(.get_container_metadata(replay)$scale, "log10")
-    }
+    )
+    expect_equal(.get_expr_mat(replay), .get_expr_mat(manual))
+    expect_equal(.get_expr_mat(recipe), .get_expr_mat(manual))
+    expect_identical(.get_container_metadata(replay)$scale, "log10")
   }
 })
 
@@ -215,26 +182,23 @@ test_that("zero and missing values keep historical behavior across scales", {
 })
 
 test_that("regression fallbacks preserve exact input representation", {
-  for (legacy in c(FALSE, TRUE)) {
-    for (scale in c("raw", "log", "log2", "log10")) {
-      d <- protein_scale_fixture(
-        scale,
-        legacy,
-        gp = c(0, 0.2, NA),
-        pro = c(1, NA, 3)
-      )
-      warnings <- character()
-      result <- withCallingHandlers(
-        adjust_protein(d$exp, log2(d$pro), "reg", "log2"),
-        warning = function(w) {
-          warnings <<- c(warnings, conditionMessage(w))
-          invokeRestart("muffleWarning")
-        }
-      )
-      expect_length(warnings, 2L)
-      expect_true(all(grepl("fewer than 3", warnings)))
-      expect_identical(.get_expr_mat(result), .get_expr_mat(d$exp))
-    }
+  for (scale in c("raw", "log", "log2", "log10")) {
+    d <- protein_scale_fixture(
+      scale,
+      gp = c(0, 0.2, NA),
+      pro = c(1, NA, 3)
+    )
+    warnings <- character()
+    result <- withCallingHandlers(
+      adjust_protein(d$exp, log2(d$pro), "reg", "log2"),
+      warning = function(w) {
+        warnings <<- c(warnings, conditionMessage(w))
+        invokeRestart("muffleWarning")
+      }
+    )
+    expect_length(warnings, 2L)
+    expect_true(all(grepl("fewer than 3", warnings)))
+    expect_identical(.get_expr_mat(result), .get_expr_mat(d$exp))
   }
   d <- protein_scale_fixture("log")
   d$exp <- .subset_container(d$exp, rows = 1)
@@ -258,24 +222,18 @@ test_that("unsupported scales and invalid protein matrices fail clearly", {
       class = "rlang_error"
     )
   }
-  for (legacy in c(FALSE, TRUE)) {
-    d <- protein_scale_fixture(legacy = legacy)
-    metadata <- .get_container_metadata(d$exp)
-    metadata$scale <- "logx"
-    # Assign metadata directly so rejection also works with older glyexp versions
-    # whose constructors predate the logx label.
-    x <- d$exp
-    if (legacy) {
-      x$meta_data <- metadata
-    } else {
-      S4Vectors::metadata(x) <- metadata
-    }
-    expect_error(
-      adjust_protein(x, d$pro),
-      "cannot be.*logx",
-      class = "rlang_error"
-    )
-  }
+  d <- protein_scale_fixture()
+  metadata <- .get_container_metadata(d$exp)
+  metadata$scale <- "logx"
+  # Assign metadata directly so rejection also works with older glyexp versions
+  # whose constructors predate the logx label.
+  x <- d$exp
+  S4Vectors::metadata(x) <- metadata
+  expect_error(
+    adjust_protein(x, d$pro),
+    "cannot be.*logx",
+    class = "rlang_error"
+  )
   d <- protein_scale_fixture()
   expect_error(adjust_protein(d$exp, as.data.frame(d$pro)))
   expect_error(adjust_protein(d$exp, unname(d$pro)))

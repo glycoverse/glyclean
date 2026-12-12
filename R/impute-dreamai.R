@@ -5,8 +5,8 @@
 #' uses all six methods. Select a single method to use its estimates directly.
 #'
 #' @inheritParams impute_bpca
-#' @param by Optional column name in `colData` (`sample_info` for legacy
-#'   experiments), or a grouping vector with one value per sample. Each
+#' @param by Optional column name in `colData()`, or a grouping vector
+#'   with one value per sample. Each
 #'   group is imputed separately.
 #' @param method Character vector of DreamAI methods to include in the ensemble.
 #'   Choose from `"KNN"`, `"MissForest"`, `"ADMIN"`, `"Birnn"`, `"SpectroFM"`,
@@ -82,12 +82,8 @@ impute_dreamai <- function(
       seed = seed,
       args = args
     )
-    if (inherits(x, "glyexp_experiment")) {
-      x$expr_mat <- mat
-    } else {
-      x <- .ensure_scale_metadata(x)
-      SummarizedExperiment::assay(x) <- mat
-    }
+    x <- .ensure_scale_metadata(x)
+    SummarizedExperiment::assay(x) <- mat
     x
   })
 }

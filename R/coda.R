@@ -35,7 +35,7 @@
 #'
 #' # Glycoproteomics
 #'
-#' For `GlycoproteomicSE` objects and legacy glycoproteomics experiments, each
+#' For `GlycoproteomicSE` objects, each
 #' unique combination of `protein` and `protein_site` is treated as a separate
 #' composition. CLR centering is performed independently within each site.
 #' ALR is not supported for glycoproteomics; use `transform_clr()` or
@@ -76,7 +76,7 @@
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` or a factor/vector with one
+#' @param by Either a column name in `colData()` or a factor/vector with one
 #'   value per sample.
 #' @param gamma Standard deviation of the scale-uncertainty model on the `log2`
 #'   scale. Default is `0.1`. Set to `0` for deterministic transformation.
@@ -531,12 +531,12 @@ transform_alr <- function(
 
 #' Apply paper-specific CLR to an experiment object
 #'
-#' @param exp A `glyexp_experiment`.
+#' @param exp A `SummarizedExperiment`.
 #' @param by Grouping specification.
 #' @param gamma Standard deviation of the scale-uncertainty model.
 #' @param group_scales Optional known group-level scales.
 #'
-#' @return A modified `glyexp_experiment`.
+#' @return A modified `SummarizedExperiment`.
 #' @keywords internal
 #' @noRd
 .transform_clr_exp <- function(
@@ -881,12 +881,12 @@ transform_alr <- function(
 
 #' Apply paper-specific ALR to an experiment object
 #'
-#' @param exp A `glyexp_experiment`.
+#' @param exp A `SummarizedExperiment`.
 #' @param by Grouping specification.
 #' @param gamma Standard deviation of the CLR uncertainty model used in fallback.
 #' @param group_scales Optional known group-level scales used in fallback.
 #'
-#' @return A modified `glyexp_experiment`.
+#' @return A modified `SummarizedExperiment`.
 #' @keywords internal
 #' @noRd
 .transform_alr_exp <- function(

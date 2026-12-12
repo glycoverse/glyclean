@@ -158,12 +158,12 @@ test_that("type-specific automatic preprocessing rejects plain others SE", {
 
   expect_error(
     auto_clean(x),
-    "Must inherit from class 'glyexp_experiment', 'GlycomicSE', or 'GlycoproteomicSE'",
+    "Must inherit from class 'GlycomicSE' or 'GlycoproteomicSE'",
     fixed = TRUE
   )
   expect_error(
     auto_aggregate(x, standardize_variable = FALSE),
-    "`exp` must be a <glyexp_experiment>, <GlycomicSE>, or <GlycoproteomicSE> object.",
+    "`exp` must be a <GlycomicSE> or <GlycoproteomicSE> object.",
     fixed = TRUE
   )
 })
@@ -245,11 +245,11 @@ test_that("glycoproteomics operations preserve GlycoproteomicSE", {
 
 test_that("specialized glycoproteomics operations reject plain SummarizedExperiment", {
   x <- plain_se(simple_glycoproteomic_se())
-  message <- "must be a <glyexp_experiment> object or a <GlycoproteomicSE> object"
+  message <- "must be a <GlycoproteomicSE> object"
 
   expect_error(
     aggregate(x, standardize_variable = FALSE),
-    "must be a <glyexp_experiment>, <GlycomicSE>, or <GlycoproteomicSE> object",
+    "must be a <GlycomicSE> or <GlycoproteomicSE> object",
     fixed = TRUE
   )
   expect_error(
@@ -316,14 +316,6 @@ test_that("QC functions accept plain SummarizedExperiment objects", {
   expect_s3_class(plot_int_boxplot(x, by = "group"), "ggplot")
   expect_s3_class(plot_rle(x, by = "group"), "ggplot")
   expect_s3_class(plot_cv_dent(x, by = "group"), "ggplot")
-})
-
-test_that("legacy experiment inputs still return experiments", {
-  x <- legacy_exp(4, 6)
-
-  expect_s3_class(normalize_median(x), "glyexp_experiment")
-  expect_s3_class(suppressMessages(remove_rare(x)), "glyexp_experiment")
-  expect_s3_class(transform_clr(x, gamma = 0), "glyexp_experiment")
 })
 
 test_that("SE preprocessing preserves ordinary identity-named annotations", {

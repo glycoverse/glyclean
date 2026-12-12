@@ -1,22 +1,18 @@
 # Remove the field after construction: current glyexp constructors fill it in.
-legacy_scale_set <- function(x, metadata) {
-  if (inherits(x, "glyexp_experiment")) {
-    x$meta_data <- metadata
-  } else {
-    S4Vectors::metadata(x) <- metadata
-  }
+missing_scale_set <- function(x, metadata) {
+  S4Vectors::metadata(x) <- metadata
   x
 }
 
-legacy_scale_absent <- function(x) {
+missing_scale_absent <- function(x) {
   metadata <- .get_container_metadata(x)
   metadata$scale <- NULL
   metadata$scale_hint <- "log2"
   metadata$custom <- list(retain = TRUE)
-  legacy_scale_set(x, metadata)
+  missing_scale_set(x, metadata)
 }
 
-legacy_scale_fixture <- function(proteomic = FALSE) {
+missing_scale_fixture <- function(proteomic = FALSE) {
   x <- if (proteomic) {
     simple_glycoproteomic_exp(60, 12)
   } else {
@@ -29,10 +25,10 @@ legacy_scale_fixture <- function(proteomic = FALSE) {
   SummarizedExperiment::colData(x)$group <- factor(rep(c("A", "B"), 6))
   SummarizedExperiment::colData(x)$batch <- factor(rep(c("I", "II"), each = 6))
   SummarizedExperiment::assayNames(x) <- "signal"
-  legacy_scale_absent(x)
+  missing_scale_absent(x)
 }
 
-legacy_scale_expect_processing <- function(
+missing_scale_expect_processing <- function(
   x,
   fun,
   args = list(),
@@ -42,7 +38,7 @@ legacy_scale_expect_processing <- function(
   metadata <- .get_container_metadata(x)
   expect_false("scale" %in% names(metadata))
   metadata$scale <- "raw"
-  raw <- legacy_scale_set(x, metadata)
+  raw <- missing_scale_set(x, metadata)
   result <- suppressMessages(do.call(fun, c(list(x), args)))
   expected <- suppressMessages(do.call(fun, c(list(raw), args)))
   expect_identical(class(result), class(x))
@@ -51,10 +47,8 @@ legacy_scale_expect_processing <- function(
   expect_identical(.get_sample_info(result), .get_sample_info(expected))
   expect_identical(.get_container_metadata(result)$custom, list(retain = TRUE))
   expect_identical(get_pipeline(result), get_pipeline(expected))
-  if (methods::is(result, "SummarizedExperiment")) {
-    expect_true(methods::validObject(result))
-    expect_identical(SummarizedExperiment::assayNames(result), "signal")
-  }
+  expect_true(methods::validObject(result))
+  expect_identical(SummarizedExperiment::assayNames(result), "signal")
   if (
     methods::is(result, "GlycomicSE") || methods::is(result, "GlycoproteomicSE")
   ) {
@@ -64,9 +58,7 @@ legacy_scale_expect_processing <- function(
   if (replay) {
     replayed <- suppressMessages(apply_pipeline(x, get_pipeline(result)))
     expect_equal(replayed, result)
-    if (methods::is(replayed, "SummarizedExperiment")) {
-      expect_true(methods::validObject(replayed))
-    }
+    expect_true(methods::validObject(replayed))
   }
   expect_identical(serialize(x, NULL), before)
   invisible(result)
@@ -107,7 +99,7 @@ for (method in c(
         if (method == "transform_alr" && proteomic) {
           next
         }
-        x <- legacy_scale_fixture(proteomic)
+        x <- missing_scale_fixture(proteomic)
         if (method == "zero_to_na") {
           SummarizedExperiment::assay(x)[1, 1] <- 0
         }
@@ -116,7 +108,7 @@ for (method in c(
         } else {
           list()
         }
-        legacy_scale_expect_processing(x, get(method), args)
+        missing_scale_expect_processing(x, get(method), args)
       }
     })
   })
@@ -136,7 +128,7 @@ for (method in c(
 )) {
   local({
     method <- method
-    test_that(paste(method, "imputes legacy glyco objects reproducibly"), {
+    test_that(paste(method, "imputes older glyco SE objects reproducibly"), {
       if (grepl("knn", method)) {
         skip_if_not_installed("impute")
       }
@@ -147,14 +139,14 @@ for (method in c(
         skip_if_not_installed("missForest")
       }
       for (proteomic in c(FALSE, TRUE)) {
-        x <- legacy_scale_fixture(proteomic)
+        x <- missing_scale_fixture(proteomic)
         SummarizedExperiment::assay(x)[c(1, 75, 149, 222)] <- NA_real_
         args <- if (method == "impute_miss_forest") {
           list(ntree = 10, maxiter = 2)
         } else {
           list()
         }
-        result <- legacy_scale_expect_processing(x, get(method), args)
+        result <- missing_scale_expect_processing(x, get(method), args)
         expect_false(anyNA(.get_expr_mat(result)))
       }
     })
@@ -171,10 +163,10 @@ for (method in c(
 )) {
   local({
     method <- method
-    test_that(paste(method, "preserves valid legacy glyco outputs"), {
+    test_that(paste(method, "preserves valid older glyco SE outputs"), {
       withr::local_options(lifecycle_verbosity = "quiet")
       for (proteomic in c(FALSE, TRUE)) {
-        x <- legacy_scale_fixture(proteomic)
+        x <- missing_scale_fixture(proteomic)
         args <- switch(
           method,
           auto_aggregate = list(standardize_variable = FALSE),
@@ -182,14 +174,14 @@ for (method in c(
           auto_coda = list(gamma = 0),
           list()
         )
-        legacy_scale_expect_processing(x, get(method), args)
+        missing_scale_expect_processing(x, get(method), args)
       }
     })
   })
 }
 
 test_that("specialized annotations and protein adjustment accept missing scale", {
-  x <- legacy_scale_fixture(TRUE)
+  x <- missing_scale_fixture(TRUE)
   proteins <- as.character(SummarizedExperiment::rowData(x)$protein)
   pro <- matrix(
     2,
@@ -198,10 +190,14 @@ test_that("specialized annotations and protein adjustment accept missing scale",
     dimnames = list(proteins, colnames(x))
   )
   fasta <- stats::setNames(rep(strrep("A", 100), length(proteins)), proteins)
-  legacy_scale_expect_processing(x, adjust_protein, list(pro_expr_mat = pro))
-  legacy_scale_expect_processing(x, add_site_seq, list(fasta = fasta, n_aa = 2))
-  for (input in list(x, legacy_scale_fixture())) {
-    legacy_scale_expect_processing(
+  missing_scale_expect_processing(x, adjust_protein, list(pro_expr_mat = pro))
+  missing_scale_expect_processing(
+    x,
+    add_site_seq,
+    list(fasta = fasta, n_aa = 2)
+  )
+  for (input in list(x, missing_scale_fixture())) {
+    missing_scale_expect_processing(
       input,
       aggregate,
       list(standardize_variable = FALSE)
@@ -212,13 +208,13 @@ test_that("specialized annotations and protein adjustment accept missing scale",
 test_that("batch correction and every automatic skip path return valid objects", {
   skip_if_not_installed("sva")
   for (proteomic in c(FALSE, TRUE)) {
-    x <- legacy_scale_fixture(proteomic)
-    legacy_scale_expect_processing(
+    x <- missing_scale_fixture(proteomic)
+    missing_scale_expect_processing(
       x,
       correct_batch_effect,
       list(group = "group")
     )
-    legacy_scale_expect_processing(
+    missing_scale_expect_processing(
       x,
       auto_correct_batch_effect,
       list(prop_threshold = 0)
@@ -228,28 +224,25 @@ test_that("batch correction and every automatic skip path return valid objects",
       list(batch_col = "absent"),
       list(prop_threshold = 1)
     )) {
-      legacy_scale_expect_processing(x, auto_correct_batch_effect, args)
+      missing_scale_expect_processing(x, auto_correct_batch_effect, args)
     }
     SummarizedExperiment::assay(x)[, -1] <- NA_real_
-    legacy_scale_expect_processing(x, auto_correct_batch_effect)
+    missing_scale_expect_processing(x, auto_correct_batch_effect)
   }
 })
 
 test_that("empty pipelines repair only glyco subclasses and preserve history", {
   for (x in list(
-    legacy_scale_fixture(),
-    legacy_scale_fixture(TRUE),
-    legacy_scale_absent(plain_se(legacy_scale_fixture())),
-    legacy_scale_absent(legacy_exp(6, 6))
+    missing_scale_fixture(),
+    missing_scale_fixture(TRUE),
+    missing_scale_absent(plain_se(missing_scale_fixture()))
   )) {
     before <- serialize(x, NULL)
     expect_length(get_pipeline(x), 0L)
     result <- apply_pipeline(x, glyclean_pipeline())
     expect_identical(class(result), class(x))
     expect_identical(.get_expr_mat(result), .get_expr_mat(x))
-    if (methods::is(result, "SummarizedExperiment")) {
-      expect_true(methods::validObject(result))
-    }
+    expect_true(methods::validObject(result))
     is_glyco <- methods::is(x, "GlycomicSE") ||
       methods::is(x, "GlycoproteomicSE")
     expect_identical(
@@ -269,9 +262,7 @@ test_that("empty pipelines repair only glyco subclasses and preserve history", {
         is_glyco
       )
       expect_identical(class(output), class(x))
-      if (methods::is(output, "SummarizedExperiment")) {
-        expect_true(methods::validObject(output))
-      }
+      expect_true(methods::validObject(output))
     }
   }
 })
@@ -279,9 +270,9 @@ test_that("empty pipelines repair only glyco subclasses and preserve history", {
 test_that("filter subsets and auto-remove presets keep repaired metadata", {
   for (proteomic in c(FALSE, TRUE)) {
     for (preset in c("simple", "discovery", "biomarker")) {
-      x <- legacy_scale_fixture(proteomic)
+      x <- missing_scale_fixture(proteomic)
       SummarizedExperiment::assay(x)[1, ] <- NA_real_
-      result <- legacy_scale_expect_processing(
+      result <- missing_scale_expect_processing(
         x,
         auto_remove,
         list(preset = preset)
@@ -294,10 +285,9 @@ test_that("filter subsets and auto-remove presets keep repaired metadata", {
 
 test_that("explicit invalid scales never pass newly validated no-op paths", {
   for (input in list(
-    legacy_scale_fixture(),
-    legacy_scale_fixture(TRUE),
-    plain_se(legacy_scale_fixture()),
-    legacy_exp(6, 6)
+    missing_scale_fixture(),
+    missing_scale_fixture(TRUE),
+    plain_se(missing_scale_fixture())
   )) {
     for (value in list(
       NULL,
@@ -312,7 +302,7 @@ test_that("explicit invalid scales never pass newly validated no-op paths", {
     )) {
       metadata <- .get_container_metadata(input)
       metadata["scale"] <- list(value)
-      x <- legacy_scale_set(input, metadata)
+      x <- missing_scale_set(input, metadata)
       before <- serialize(x, NULL)
       for (fun in list(
         \(x) apply_pipeline(x, glyclean_pipeline()),
@@ -332,7 +322,7 @@ test_that("explicit invalid scales never pass newly validated no-op paths", {
 test_that("known scales survive no-op processing unchanged", {
   for (proteomic in c(FALSE, TRUE)) {
     for (scale in c("raw", "log", "log2", "log10", "logx")) {
-      x <- legacy_scale_fixture(proteomic)
+      x <- missing_scale_fixture(proteomic)
       S4Vectors::metadata(x)$scale <- scale
       for (fun in list(
         \(x) apply_pipeline(x, glyclean_pipeline()),
@@ -362,44 +352,47 @@ for (method in c(
 )) {
   local({
     method <- method
-    test_that(paste(method, "reads legacy scale without modifying its input"), {
-      if (method == "plot_missing_heatmap") {
-        skip_if_not_installed("pheatmap")
-        skip_if_not_installed("ggplotify")
-      }
-      if (method == "plot_batch_pca") {
-        skip_if_not_installed("factoextra")
-      }
-      if (method == "plot_rep_scatter") {
-        skip_if_not_installed("patchwork")
-      }
-      for (proteomic in c(FALSE, TRUE)) {
-        x <- legacy_scale_fixture(proteomic)
-        before <- serialize(x, NULL)
-        raw <- x
-        S4Vectors::metadata(raw)$scale <- "raw"
-        args <- if (method == "plot_rep_scatter") {
-          list(rep_col = "group", n_pairs = 1)
-        } else {
-          list()
+    test_that(
+      paste(method, "reads missing scale without modifying its input"),
+      {
+        if (method == "plot_missing_heatmap") {
+          skip_if_not_installed("pheatmap")
+          skip_if_not_installed("ggplotify")
         }
-        actual <- suppressMessages(do.call(get(method), c(list(x), args)))
-        expected <- suppressMessages(do.call(get(method), c(list(raw), args)))
-        if (method == "detect_batch_effect") {
-          expect_equal(actual, expected)
-        } else {
-          expect_s3_class(actual, "ggplot")
-          if (method != "plot_missing_heatmap") {
-            expect_equal(
-              ggplot2::ggplot_build(actual)$data,
-              ggplot2::ggplot_build(expected)$data
-            )
+        if (method == "plot_batch_pca") {
+          skip_if_not_installed("factoextra")
+        }
+        if (method == "plot_rep_scatter") {
+          skip_if_not_installed("patchwork")
+        }
+        for (proteomic in c(FALSE, TRUE)) {
+          x <- missing_scale_fixture(proteomic)
+          before <- serialize(x, NULL)
+          raw <- x
+          S4Vectors::metadata(raw)$scale <- "raw"
+          args <- if (method == "plot_rep_scatter") {
+            list(rep_col = "group", n_pairs = 1)
+          } else {
+            list()
           }
+          actual <- suppressMessages(do.call(get(method), c(list(x), args)))
+          expected <- suppressMessages(do.call(get(method), c(list(raw), args)))
+          if (method == "detect_batch_effect") {
+            expect_equal(actual, expected)
+          } else {
+            expect_s3_class(actual, "ggplot")
+            if (method != "plot_missing_heatmap") {
+              expect_equal(
+                ggplot2::ggplot_build(actual)$data,
+                ggplot2::ggplot_build(expected)$data
+              )
+            }
+          }
+          expect_identical(serialize(x, NULL), before)
+          expect_false("scale" %in% names(.get_container_metadata(x)))
         }
-        expect_identical(serialize(x, NULL), before)
-        expect_false("scale" %in% names(.get_container_metadata(x)))
       }
-    })
+    )
   })
 }
 
@@ -407,7 +400,7 @@ test_that("batch correction warning exits still repair missing glyco scales", {
   skip_if_not_installed("sva")
   for (proteomic in c(FALSE, TRUE)) {
     for (case in c("single", "confounded", "small")) {
-      x <- legacy_scale_fixture(proteomic)
+      x <- missing_scale_fixture(proteomic)
       args <- list()
       warning <- switch(
         case,
@@ -454,10 +447,10 @@ test_that("batch correction warning exits still repair missing glyco scales", {
   }
 })
 
-test_that("existing history is retained when repairing a legacy processing result", {
+test_that("existing history is retained when repairing a previous processing result", {
   for (proteomic in c(FALSE, TRUE)) {
-    original <- legacy_scale_fixture(proteomic)
-    x <- legacy_scale_absent(normalize_total_area(original))
+    original <- missing_scale_fixture(proteomic)
+    x <- missing_scale_absent(normalize_total_area(original))
     previous <- get_pipeline(x)
     before <- serialize(x, NULL)
     result <- impute_sample_min(x)
@@ -479,14 +472,14 @@ test_that("existing history is retained when repairing a legacy processing resul
   }
 })
 
-test_that("failed batch backend returns a valid repaired legacy container", {
+test_that("failed batch backend returns a valid repaired SE container", {
   skip_if_not_installed("sva")
   local_mocked_bindings(
     ComBat = function(...) stop("backend unavailable"),
     .package = "sva"
   )
   for (proteomic in c(FALSE, TRUE)) {
-    x <- legacy_scale_fixture(proteomic)
+    x <- missing_scale_fixture(proteomic)
     before <- serialize(x, NULL)
     expect_warning(
       result <- suppressMessages(correct_batch_effect(x)),
@@ -503,7 +496,7 @@ test_that("failed batch backend returns a valid repaired legacy container", {
   }
 })
 
-test_that("degenerate legacy glyco inputs do not gain processing warnings", {
+test_that("degenerate older glyco SE inputs do not gain processing warnings", {
   validate_degenerate <- function(x) {
     withCallingHandlers(
       methods::validObject(x),
@@ -521,7 +514,7 @@ test_that("degenerate legacy glyco inputs do not gain processing warnings", {
   }
   for (proteomic in c(FALSE, TRUE)) {
     for (case in c("all missing", "zero rows")) {
-      x <- legacy_scale_fixture(proteomic)
+      x <- missing_scale_fixture(proteomic)
       if (case == "all missing") {
         SummarizedExperiment::assay(x)[,] <- NA_real_
       } else {

@@ -7,9 +7,7 @@
 #' instead; it now selects the aggregation level from the input type and whether
 #' `glycan_structure` is present.
 #'
-#' @param exp A glycomics or glycoproteomics container: a
-#'   [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or legacy
-#'   `glyexp_experiment` object.
+#' @param exp A [glyexp::GlycomicSE()] or [glyexp::GlycoproteomicSE()] object.
 #' @param standardize_variable Whether to call [glyexp::standardize_variable()]
 #'   after aggregation. Set to `FALSE` to skip network calls for faster testing.
 #'   Default is `TRUE`.

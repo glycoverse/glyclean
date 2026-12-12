@@ -82,8 +82,7 @@ test_that("containers preserve annotations and append replayable steps", {
       3,
       dimnames = list(paste0("V", 1:3), paste0("S", 1:2))
     )),
-    legacy_exp(3, 2),
-    legacy_exp(3, 2, "traitproteomics", "N")
+    plain_se(simple_exp(3, 2))
   )
   for (x in containers) {
     before <- zero_to_na(x)

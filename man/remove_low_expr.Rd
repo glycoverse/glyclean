@@ -13,7 +13,7 @@ remove_low_expr(x, percentile = 0.05, by = NULL, strict = FALSE)
 \item{percentile}{The percentile for median expression values.
 Defaults to 0.05, i.e., the 5\% lowest median expression values will be removed.}
 
-\item{by}{Either a column name in \code{sample_info} (string) or a vector specifying group assignments for each sample.}
+\item{by}{Either a column name in \code{colData()} (string) or a vector specifying group assignments for each sample.}
 
 \item{strict}{If \code{FALSE}, remove a variable only if it passes the abundance thresholds in all groups.
 If \code{TRUE}, remove a variable if it passes the abundance thresholds in any group. Defaults to FALSE.}

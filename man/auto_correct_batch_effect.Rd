@@ -17,10 +17,10 @@ auto_correct_batch_effect(
 \item{exp}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}}, \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}}, or
 \code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object.}
 
-\item{group_col}{The column name in sample_info for groups. Default is "group".
+\item{group_col}{The column name in \code{colData()} for groups. Default is "group".
 Can be NULL when no group information is available.}
 
-\item{batch_col}{The column name in sample_info for batches. Default is "batch".
+\item{batch_col}{The column name in \code{colData()} for batches. Default is "batch".
 Can be NULL when no batch information is available.}
 
 \item{prop_threshold}{The proportion of variables that must show significant batch effects to perform batch correction.

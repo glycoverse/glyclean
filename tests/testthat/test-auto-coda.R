@@ -1,22 +1,9 @@
 test_that("auto_coda rejects unsupported inputs", {
-  expect_error(auto_coda(matrix(1:6, nrow = 2)), "glyexp_experiment")
+  expect_error(auto_coda(matrix(1:6, nrow = 2)), "SummarizedExperiment")
 })
 
-test_that("auto_coda chooses legacy methods without deprecated dimension calls", {
-  inputs <- withr::with_options(
-    list(lifecycle_verbosity = "quiet"),
-    lapply(c(50L, 51L), \(n) {
-      x <- simple_exp(n, 4)
-      glyexp::experiment(
-        .get_expr_mat(x),
-        sample_info = legacy_sample_info(x),
-        var_info = legacy_var_info(x),
-        exp_type = "glycomics",
-        glycan_type = "N"
-      )
-    })
-  )
-  withr::local_options(lifecycle_verbosity = "warning")
+test_that("auto_coda switches methods above 50 features", {
+  inputs <- list(simple_exp(50, 4), simple_exp(51, 4))
   called <- character()
   local_mocked_bindings(
     transform_clr = \(x, ...) {

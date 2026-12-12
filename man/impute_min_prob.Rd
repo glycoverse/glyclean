@@ -10,7 +10,7 @@ impute_min_prob(x, by = NULL, q = 0.01, tune.sigma = 1, ..., seed = 123)
 \item{x}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}}, \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}}, or
 \code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object.}
 
-\item{by}{Either a column name in \code{sample_info} (string) or a factor/vector
+\item{by}{Either a column name in \code{colData()} (string) or a factor/vector
 specifying group assignments for each sample. Used for grouping when imputing missing values.}
 
 \item{q}{Quantile used to estimate the lower-intensity center for each

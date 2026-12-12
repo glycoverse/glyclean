@@ -30,11 +30,7 @@ coda_pipeline_existing_metadata_input <- function(x) {
     unrelated = "preserved",
     values = list(c(1L, 3L))
   )
-  if (inherits(x, "glyexp_experiment")) {
-    x$meta_data <- metadata
-  } else {
-    S4Vectors::metadata(x) <- metadata
-  }
+  S4Vectors::metadata(x) <- metadata
   x
 }
 
@@ -245,40 +241,21 @@ test_that("CoDA appends once and preserves the complete prior history", {
 })
 
 test_that("CoDA preserves metadata and replays complete containers", {
-  withr::local_options(lifecycle_verbosity = "quiet")
   withr::local_seed(91)
   glycomic <- coda_pipeline_input()
   glycoproteomic <- test_glycoproteomic_se(
     SummarizedExperiment::assay(glycomic),
-    sample_info = legacy_sample_info(glycomic),
+    sample_info = tibble::tibble(
+      sample = colnames(glycomic),
+      group = SummarizedExperiment::colData(glycomic)$group
+    ),
     var_info = tibble::tibble(
       variable = rownames(glycomic),
       protein = c("P1", "P2", "P1", "P2", "P1"),
       protein_site = rep(10L, nrow(glycomic))
     )
   )
-  legacy_glycomic <- glyexp::experiment(
-    SummarizedExperiment::assay(glycomic),
-    sample_info = legacy_sample_info(glycomic),
-    var_info = legacy_var_info(glycomic),
-    exp_type = "glycomics",
-    glycan_type = "N"
-  )
-  legacy_glycoproteomic <- glyexp::experiment(
-    SummarizedExperiment::assay(glycoproteomic),
-    sample_info = legacy_sample_info(glycoproteomic),
-    var_info = legacy_var_info(glycoproteomic),
-    exp_type = "glycoproteomics",
-    glycan_type = "N"
-  )
-
-  inputs <- list(
-    glycomic,
-    plain_se(glycomic),
-    legacy_glycomic,
-    glycoproteomic,
-    legacy_glycoproteomic
-  )
+  inputs <- list(glycomic, plain_se(glycomic), glycoproteomic)
   inputs <- c(inputs, lapply(inputs, coda_pipeline_existing_metadata_input))
   for (original in inputs) {
     unchanged <- original
@@ -476,30 +453,24 @@ test_that("complete manual CoDA recipes and recorded histories retain logx scale
 })
 
 test_that("all public CoDA branches reject invalid abundances without mutation", {
-  withr::local_options(lifecycle_verbosity = "quiet")
   glycomic <- coda_pipeline_input()
   glycoproteomic <- test_glycoproteomic_se(
     SummarizedExperiment::assay(glycomic),
-    sample_info = legacy_sample_info(glycomic),
+    sample_info = tibble::tibble(
+      sample = colnames(glycomic),
+      group = SummarizedExperiment::colData(glycomic)$group
+    ),
     var_info = tibble::tibble(
       variable = rownames(glycomic),
       protein = rep("P1", nrow(glycomic)),
       protein_site = rep(10L, nrow(glycomic))
     )
   )
-  legacy <- glyexp::experiment(
-    .get_expr_mat(glycomic),
-    sample_info = legacy_sample_info(glycomic),
-    var_info = legacy_var_info(glycomic),
-    exp_type = "glycomics",
-    glycan_type = "N"
-  )
   inputs <- list(
     glycomic,
     coda_pipeline_input(large = TRUE),
     plain_se(glycomic),
-    glycoproteomic,
-    legacy
+    glycoproteomic
   )
   invalid <- list(
     zero = 0,
@@ -530,18 +501,14 @@ test_that("all public CoDA branches reject invalid abundances without mutation",
         mat[1L, 1L] <- invalid[[kind]]
       }
       x <- original
-      if (inherits(x, "glyexp_experiment")) {
-        x$expr_mat <- mat
-      } else {
-        if (
-          kind == "negative" &&
-            !identical(class(x)[[1]], "SummarizedExperiment")
-        ) {
-          expect_error(SummarizedExperiment::assay(x) <- mat, "non-negative")
-          next
-        }
-        SummarizedExperiment::assay(x) <- mat
+      if (
+        kind == "negative" &&
+          !identical(class(x)[[1]], "SummarizedExperiment")
+      ) {
+        expect_error(SummarizedExperiment::assay(x) <- mat, "non-negative")
+        next
       }
+      SummarizedExperiment::assay(x) <- mat
       unchanged <- x
       for (fun in transforms) {
         state <- .Random.seed

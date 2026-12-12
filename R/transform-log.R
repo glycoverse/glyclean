@@ -4,8 +4,7 @@
 #' logarithms and update its scale metadata.
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
-#'   [SummarizedExperiment::SummarizedExperiment()] object. Legacy
-#'   `glyexp_experiment` objects are also supported.
+#'   [SummarizedExperiment::SummarizedExperiment()] object.
 #' @param base Logarithm base: `2` (default), `exp(1)` for natural logarithms,
 #'   or `10`. These correspond to `"log2"`, `"log"`, and `"log10"` metadata.
 #'
@@ -73,12 +72,7 @@ transform_log <- function(x, base = 2) {
       converted
     }
   }
-  if (inherits(x, "glyexp_experiment")) {
-    x$expr_mat <- mat
-    x$meta_data$scale <- target
-  } else {
-    SummarizedExperiment::assay(x) <- mat
-    S4Vectors::metadata(x)$scale <- target
-  }
+  SummarizedExperiment::assay(x) <- mat
+  S4Vectors::metadata(x)$scale <- target
   record(x)
 }

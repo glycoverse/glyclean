@@ -158,11 +158,7 @@ plot_rank_abundance <- function(exp) {
   var_names <- .get_var_names(mat)
 
   protein_names <- if ("protein" %in% colnames(var_info)) {
-    protein <- if (inherits(exp, "glyexp_experiment")) {
-      var_info$protein[match(var_names, var_info$variable)]
-    } else {
-      var_info$protein
-    }
+    protein <- var_info$protein
     missing_protein <- is.na(protein) | protein == ""
     protein[missing_protein] <- var_names[missing_protein]
     protein
@@ -210,7 +206,7 @@ plot_rank_abundance <- function(exp) {
 #'
 #' @param exp A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Grouping variable for samples. Can be a column name in `sample_info`
+#' @param by Grouping variable for samples. Can be a column name in `colData()`
 #'   or a vector/factor with length equal to the number of samples. When provided,
 #'   samples are grouped along the x-axis and boxplots are colored by group.
 #'
@@ -264,7 +260,7 @@ plot_int_boxplot <- function(exp, by = NULL) {
 #'
 #' @param exp A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Grouping variable for samples. Can be a column name in `sample_info`
+#' @param by Grouping variable for samples. Can be a column name in `colData()`
 #'   or a vector/factor with length equal to the number of samples. When provided,
 #'   samples are grouped along the x-axis and boxplots are colored by group.
 #'
@@ -329,7 +325,7 @@ plot_rle <- function(exp, by = NULL) {
 #'
 #' @param exp A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Grouping variable for samples. Can be a column name in `sample_info`
+#' @param by Grouping variable for samples. Can be a column name in `colData()`
 #'   or a vector/factor with length equal to the number of samples. When provided,
 #'   CVs are computed within each group and densities are shown with different fills.
 #'
@@ -407,7 +403,7 @@ plot_cv_dent <- function(exp, by = NULL) {
 #'
 #' @param exp A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param batch_col Column name in `sample_info`, or a factor/vector with length
+#' @param batch_col Column name in `colData()`, or a factor/vector with length
 #'   equal to the number of samples.
 #'
 #' @returns A ggplot object of PCA scores.
@@ -488,7 +484,7 @@ plot_batch_pca <- function(exp, batch_col = "batch") {
 #'
 #' @param exp A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param rep_col Column name in `sample_info` used to define replicate groups.
+#' @param rep_col Column name in `colData()` used to define replicate groups.
 #'   Samples with the same value in this column are treated as replicates
 #'   (e.g. `c("A", "A", "A", "B", "B", "B")` indicates three replicates for
 #'   sample A and three for sample B).

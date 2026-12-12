@@ -69,16 +69,16 @@ test_that("auto_impute chooses defaults by sample count and experiment type", {
   expect_equal(called, cases$expected)
 })
 
-test_that("auto_impute uses min_prob for others experiments", {
-  exp <- legacy_exp(10, 10)
-  exp$expr_mat[1, 1] <- NA
+test_that("auto_impute uses min_prob for plain SE inputs", {
+  exp <- plain_se(simple_exp(10, 10))
+  SummarizedExperiment::assay(exp)[1, 1] <- NA
   withr::local_options(lifecycle_verbosity = "warning")
 
   called <- NULL
   testthat::local_mocked_bindings(
     impute_min_prob = function(x, ...) {
       called <<- "impute_min_prob"
-      x$expr_mat[is.na(x$expr_mat)] <- 0
+      SummarizedExperiment::assay(x)[is.na(SummarizedExperiment::assay(x))] <- 0
       x
     },
     .package = "glyclean"
@@ -92,16 +92,20 @@ test_that("auto_impute uses min_prob for others experiments", {
     NA
   )
   expect_equal(called, "impute_min_prob")
-  expect_s3_class(result, "glyexp_experiment")
-  expect_false(any(is.na(result$expr_mat)))
+  expect_s4_class(result, "SummarizedExperiment")
+  expect_false(any(is.na(SummarizedExperiment::assay(result))))
 })
 
-test_that("auto_impute rejects unsupported experiment types", {
-  exp <- legacy_exp(10, 10, exp_type = "traitomics", glycan_type = "N")
-  expect_snapshot(error = TRUE, auto_impute(exp, group_col = NULL))
-
-  exp <- legacy_exp(10, 10, exp_type = "traitproteomics", glycan_type = "N")
-  expect_snapshot(error = TRUE, auto_impute(exp, group_col = NULL))
+test_that("plain SE imputation ignores experiment labels at all sample counts", {
+  for (n in c(10, 50, 101)) {
+    x <- plain_se(simple_exp(4, n))
+    S4Vectors::metadata(x)$exp_type <- "glycomics"
+    expect_identical(.get_exp_type(x), "others")
+    expect_identical(
+      suppressMessages(auto_impute(x)),
+      impute_min_prob(x, seed = 123)
+    )
+  }
 })
 
 test_that("auto_impute handles missing group_col gracefully", {
@@ -153,7 +157,7 @@ test_that("auto_impute validates input", {
   )
 
   # Test invalid exp
-  expect_error(auto_impute("not_an_experiment"), "glyexp_experiment")
+  expect_error(auto_impute("not_an_experiment"), "SummarizedExperiment")
 
   expect_snapshot(result <- auto_impute(exp))
   expect_glyco_se(result)
