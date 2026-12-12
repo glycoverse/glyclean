@@ -102,7 +102,7 @@ normalize_total_area <- function(x) {
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Optional.
 #'   If provided, the normalization will be performed within each group.
 #' @param ... Additional arguments to pass to [limma::normalizeQuantiles()].
@@ -136,7 +136,7 @@ normalize_quantile <- function(x, by = NULL, ...) {
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Optional.
 #'   If provided, the normalization will be performed within each group.
 #' @param ... Additional arguments to pass to [limma::normalizeCyclicLoess()].
@@ -171,7 +171,7 @@ normalize_loessf <- function(x, by = NULL, ...) {
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Optional.
 #'   If provided, the normalization will be performed within each group.
 #' @param ... Additional arguments to pass to [limma::normalizeCyclicLoess()].
@@ -213,7 +213,7 @@ normalize_loesscyc <- function(x, by = NULL, ...) {
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Optional.
 #'   If provided, the normalization will be performed within each group.
 #' @param seed Non-negative integer seed for random number generation. Default is
@@ -258,7 +258,7 @@ normalize_vsn <- function(x, by = NULL, ..., seed = 123) {
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Optional.
 #'   If provided, the normalization will be performed within each group.
 #'
@@ -292,7 +292,7 @@ normalize_median_quotient <- function(x, by = NULL) {
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Optional.
 #'   If provided, the normalization will be performed within each group.
 #'
@@ -324,7 +324,7 @@ normalize_rlr <- function(x, by = NULL) {
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Optional.
 #'   If provided, the normalization will be performed within each group.
 #'
@@ -360,7 +360,7 @@ normalize_rlrma <- function(x, by = NULL) {
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
 #' @param n_iter The number of iterations to perform. Default is 3.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Optional.
 #'   If provided, the normalization will be performed within each group.
 #'

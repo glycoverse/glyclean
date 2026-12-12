@@ -140,7 +140,7 @@ test_that("auto_correct_batch_effect uses group information", {
 test_that("auto_correct_batch_effect validation", {
   expect_error(
     auto_correct_batch_effect("invalid"),
-    "Must inherit from class 'glyexp_experiment'"
+    "Must inherit from class 'SummarizedExperiment'"
   )
 
   exp <- simple_exp(4, 6)

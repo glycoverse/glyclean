@@ -10,7 +10,7 @@ auto_normalize(exp, group_col = "group")
 \item{exp}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}}, \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}}, or
 \code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object.}
 
-\item{group_col}{The column name in sample_info for groups. Default is "group".
+\item{group_col}{The column name in \code{colData()} for groups. Default is "group".
 Can be NULL when no group information is available.}
 }
 \value{

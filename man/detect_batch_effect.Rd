@@ -11,10 +11,10 @@ detect_batch_effect(x, batch = "batch", group = NULL)
 \code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object.}
 
 \item{batch}{Either a factor/character vector specifying batch assignments for each sample,
-or a string specifying the column name in \code{sample_info}. Defaults to "batch".}
+or a string specifying the column name in \code{colData()}. Defaults to "batch".}
 
 \item{group}{Either a factor/character vector specifying group assignments for each sample,
-or a string specifying the column name in \code{sample_info}.
+or a string specifying the column name in \code{colData()}.
 If provided, it will be used as a covariate in the ANOVA model.
 This is useful when you have an unbalanced design.
 Default to NULL.}

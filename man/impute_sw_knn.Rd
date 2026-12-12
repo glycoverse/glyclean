@@ -12,7 +12,7 @@ impute_sw_knn(x, k = 5, by = NULL, ..., seed = 123)
 
 \item{k}{The number of nearest neighbors to consider.}
 
-\item{by}{Either a column name in \code{sample_info} (string) or a factor/vector
+\item{by}{Either a column name in \code{colData()} (string) or a factor/vector
 specifying group assignments for each sample. Used for grouping when imputing missing values.}
 
 \item{...}{Additional arguments to pass to \code{impute::impute.knn()}.}

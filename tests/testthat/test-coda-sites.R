@@ -79,17 +79,6 @@ test_that("ALR explicitly rejects glycoproteomics without consuming RNG", {
   )
   expect_identical(.Random.seed, original_seed)
 
-  withr::local_options(lifecycle_verbosity = "quiet")
-  legacy <- glyexp::experiment(
-    SummarizedExperiment::assay(x),
-    sample_info = legacy_sample_info(x),
-    var_info = legacy_var_info(x),
-    exp_type = "glycoproteomics",
-    glycan_type = "N"
-  )
-  expect_error(transform_alr(legacy), "does not support glycoproteomics")
-  expect_identical(.Random.seed, original_seed)
-
   rm(".Random.seed", envir = .GlobalEnv)
   expect_error(transform_alr(x), "does not support glycoproteomics")
   expect_false(exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE))
@@ -167,33 +156,6 @@ test_that("site-wise stochastic transforms preserve seed and sample parameters",
       SummarizedExperiment::assay(other_seed)
     ))
     expect_identical(.Random.seed, original_seed)
-  }
-})
-
-test_that("legacy glycoproteomics experiments use the same site-wise transform", {
-  withr::local_options(lifecycle_verbosity = "quiet")
-  x <- coda_site_exp(
-    rbind(coda_alr_site_matrix(), coda_alr_site_matrix() * 16),
-    rep(c("P1", "P2"), each = 5),
-    rep(10, 10)
-  )
-  legacy <- glyexp::experiment(
-    SummarizedExperiment::assay(x),
-    sample_info = legacy_sample_info(x),
-    var_info = legacy_var_info(x),
-    exp_type = "glycoproteomics",
-    glycan_type = "N"
-  )
-  for (fn in list(transform_clr, auto_coda)) {
-    result <- suppressMessages(fn(legacy, by = "group", gamma = 0))
-    expected <- suppressMessages(fn(x, by = "group", gamma = 0))
-    expect_s3_class(result, "glyexp_experiment")
-    expect_equal(result$expr_mat, SummarizedExperiment::assay(expected))
-    expect_false(any(
-      c("coda_transform", "coda_site_transforms", "coda_reference") %in%
-        names(result$meta_data)
-    ))
-    expect_identical(apply_pipeline(legacy, get_pipeline(result)), result)
   }
 })
 

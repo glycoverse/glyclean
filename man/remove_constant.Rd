@@ -10,7 +10,7 @@ remove_constant(x, by = NULL, strict = FALSE)
 \item{x}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}}, \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}}, or
 \code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object.}
 
-\item{by}{Either a column name in \code{sample_info} (string) or a vector specifying group assignments for each sample.}
+\item{by}{Either a column name in \code{colData()} (string) or a vector specifying group assignments for each sample.}
 
 \item{strict}{If \code{FALSE}, remove a variable only if it is constant in all groups.
 If \code{TRUE}, remove a variable if it is constant in any group. Defaults to FALSE.}

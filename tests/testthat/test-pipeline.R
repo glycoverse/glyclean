@@ -250,17 +250,17 @@ test_that("malformed pipeline records are rejected rather than overwritten", {
   expect_identical(x, original)
 })
 
-test_that("legacy experiment metadata retains replayable history", {
-  x <- suppressWarnings(legacy_exp(4, 3))
+test_that("plain SE metadata retains replayable history", {
+  x <- plain_se(simple_exp(4, 3))
   original <- x
   result <- normalize_total_area(x)
   history <- get_pipeline(result)
   expect_length(history, 1L)
-  expect_identical(result$meta_data$pipeline, history)
+  expect_identical(S4Vectors::metadata(result)$pipeline, history)
   replay <- apply_pipeline(x, history)
-  expect_equal(replay$expr_mat, result$expr_mat)
-  expect_identical(replay$sample_info, result$sample_info)
-  expect_identical(replay$var_info, result$var_info)
+  expect_equal(SummarizedExperiment::assay(replay), SummarizedExperiment::assay(result))
+  expect_identical(SummarizedExperiment::colData(replay), SummarizedExperiment::colData(result))
+  expect_identical(SummarizedExperiment::rowData(replay), SummarizedExperiment::rowData(result))
   expect_identical(class(replay), class(x))
   expect_identical(x, original)
 })

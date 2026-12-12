@@ -58,7 +58,7 @@ test_that("auto_normalize works for glycoproteomics without QC", {
 })
 
 test_that("auto_normalize falls back to median for others", {
-  exp <- legacy_exp(10, 6)
+  exp <- plain_se(simple_exp(10, 6))
 
   # Manual application
   manual <- normalize_median(exp)
@@ -66,5 +66,8 @@ test_that("auto_normalize falls back to median for others", {
   # Auto application
   expect_snapshot(auto <- auto_normalize(exp, group_col = NULL))
 
-  expect_equal(auto$expr_mat, manual$expr_mat)
+  expect_equal(
+    SummarizedExperiment::assay(auto),
+    SummarizedExperiment::assay(manual)
+  )
 })

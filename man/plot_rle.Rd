@@ -10,7 +10,7 @@ plot_rle(exp, by = NULL)
 \item{exp}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}}, \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}}, or
 \code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object.}
 
-\item{by}{Grouping variable for samples. Can be a column name in \code{sample_info}
+\item{by}{Grouping variable for samples. Can be a column name in \code{colData()}
 or a vector/factor with length equal to the number of samples. When provided,
 samples are grouped along the x-axis and boxplots are colored by group.}
 }

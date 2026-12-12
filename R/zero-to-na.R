@@ -7,8 +7,7 @@
 #' measurements, before choosing an appropriate imputation method.
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
-#'   [SummarizedExperiment::SummarizedExperiment()] object. Legacy
-#'   `glyexp_experiment` objects are also supported.
+#'   [SummarizedExperiment::SummarizedExperiment()] object.
 #'
 #' @details Only the abundance assay is changed. Annotations and metadata are
 #'   preserved, with this operation appended to the preprocessing pipeline.
@@ -28,11 +27,7 @@ zero_to_na <- function(x) {
     mat <- .get_expr_mat(x)
     zero <- if (.get_scale(x) == "raw") 0 else -Inf
     mat[!is.na(mat) & mat == zero] <- NA
-    if (inherits(x, "glyexp_experiment")) {
-      x$expr_mat <- mat
-    } else {
-      SummarizedExperiment::assay(x) <- mat
-    }
+    SummarizedExperiment::assay(x) <- mat
     x
   })
 }

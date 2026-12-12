@@ -158,7 +158,7 @@ test_that("add_site_seq rejects matrix input", {
 
     expect_error(
       add_site_seq(mat, temp_fasta),
-      "must be a <glyexp_experiment> object"
+      "must be a <GlycoproteomicSE> object"
     )
   })
 })

@@ -42,23 +42,15 @@ test_that("no-zero, all-zero and integer assays retain their structure", {
 })
 
 test_that("all supported containers record and replay zero conversion", {
-  withr::local_options(lifecycle_verbosity = "quiet")
   containers <- list(
     zero_test_se(matrix(c(0, 1, NA, 3, 0, 5), 3)),
     simple_exp(3, 2),
     test_glycoproteomic_se(matrix(1:6, 3,
-      dimnames = list(paste0("V", 1:3), paste0("S", 1:2)))),
-    legacy_exp(3, 2),
-    legacy_exp(3, 2, exp_type = "traitproteomics", glycan_type = "N")
+      dimnames = list(paste0("V", 1:3), paste0("S", 1:2))))
   )
   for (x in containers) {
-    if (inherits(x, "glyexp_experiment")) {
-      x$expr_mat[1] <- 0
-      x$meta_data$custom <- "preserve"
-    } else {
-      SummarizedExperiment::assay(x)[1] <- 0
-      S4Vectors::metadata(x)$custom <- "preserve"
-    }
+    SummarizedExperiment::assay(x)[1] <- 0
+    S4Vectors::metadata(x)$custom <- "preserve"
     converted <- zero_to_na(x)
     history <- get_pipeline(converted)
     expect_length(history, 1L)

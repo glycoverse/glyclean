@@ -8,8 +8,7 @@ transform_log(x, base = 2)
 }
 \arguments{
 \item{x}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}}, \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}}, or
-\code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object. Legacy
-\code{glyexp_experiment} objects are also supported.}
+\code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object.}
 
 \item{base}{Logarithm base: \code{2} (default), \code{exp(1)} for natural logarithms,
 or \code{10}. These correspond to \code{"log2"}, \code{"log"}, and \code{"log10"} metadata.}

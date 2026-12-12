@@ -15,7 +15,7 @@
 \arguments{
 \item{param}{The parameter to resolve (can be string, factor, or vector)}
 
-\item{sample_info}{The sample_info data frame (for experiment objects)}
+\item{sample_info}{A data frame of sample annotations.}
 
 \item{param_name}{The name of the parameter (for error messages)}
 

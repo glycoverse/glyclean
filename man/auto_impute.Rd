@@ -10,7 +10,7 @@ auto_impute(exp, group_col = "group", seed = 123)
 \item{exp}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}}, \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}}, or
 \code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object.}
 
-\item{group_col}{The column name in sample_info for groups. Default is "group".
+\item{group_col}{The column name in \code{colData()} for groups. Default is "group".
 Can be NULL when no group information is available.}
 
 \item{seed}{Non-negative integer seed for random number generation. Default is
@@ -35,8 +35,8 @@ The automatic strategy uses these defaults:
 \code{\link[=impute_bpca]{impute_bpca()}} for glycoproteomics.
 }
 
-Other experiment types use the glycoproteomics defaults as a conservative
-fallback. \code{\link[=impute_sample_min]{impute_sample_min()}} and \code{\link[=impute_half_sample_min]{impute_half_sample_min()}} remain
+Plain \code{SummarizedExperiment} objects use \code{\link[=impute_min_prob]{impute_min_prob()}} at every
+sample count. \code{\link[=impute_sample_min]{impute_sample_min()}} and \code{\link[=impute_half_sample_min]{impute_half_sample_min()}} remain
 available for manual use, but they are not selected automatically.
 }
 \examples{

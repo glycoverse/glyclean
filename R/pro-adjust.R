@@ -75,23 +75,6 @@ adjust_protein <- function(
   UseMethod("adjust_protein")
 }
 
-#' @rdname adjust_protein
-#' @export
-adjust_protein.glyexp_experiment <- function(
-  exp,
-  pro_expr_mat,
-  method = c("ratio", "reg"),
-  pro_scale = "raw"
-) {
-  .adjust_protein_experiment(
-    exp,
-    pro_expr_mat = pro_expr_mat,
-    method = method,
-    pro_scale = pro_scale,
-    error_call = quote(adjust_protein())
-  )
-}
-
 #' @export
 #' @noRd
 adjust_protein.GlycomicSE <- function(
@@ -135,7 +118,7 @@ adjust_protein.default <- function(
   pro_scale = "raw"
 ) {
   cli::cli_abort(c(
-    "{.arg exp} must be a {.cls glyexp_experiment} object or a {.cls GlycoproteomicSE} object.",
+    "{.arg exp} must be a {.cls GlycoproteomicSE} object.",
     "x" = "Got {.cls {class(exp)}}."
   ))
 }
@@ -373,12 +356,8 @@ adjust_protein.default <- function(
 .replace_protein_adjusted_matrix <- function(exp, expr_mat, samples) {
   sample_positions <- match(samples, colnames(.get_expr_mat(exp)))
   result <- .subset_container(exp, cols = sample_positions)
-  if (inherits(result, "glyexp_experiment")) {
-    result$expr_mat <- expr_mat
-  } else {
-    SummarizedExperiment::assay(result, 1) <- expr_mat
-    result <- .ensure_scale_metadata(result)
-    methods::validObject(result)
-  }
+  SummarizedExperiment::assay(result, 1) <- expr_mat
+  result <- .ensure_scale_metadata(result)
+  methods::validObject(result)
   result
 }

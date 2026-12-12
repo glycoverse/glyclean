@@ -10,7 +10,7 @@ normalize_median_quotient(x, by = NULL)
 \item{x}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}}, \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}}, or
 \code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object.}
 
-\item{by}{Either a column name in \code{sample_info} (string) or a factor/vector
+\item{by}{Either a column name in \code{colData()} (string) or a factor/vector
 specifying group assignments for each sample. Optional.
 If provided, the normalization will be performed within each group.}
 }

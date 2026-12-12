@@ -2,13 +2,10 @@
 % Please edit documentation in R/site-seq.R
 \name{add_site_seq}
 \alias{add_site_seq}
-\alias{add_site_seq.glyexp_experiment}
 \alias{add_site_seq.default}
 \title{Add site-specific sequence information.}
 \usage{
 add_site_seq(exp, fasta = NULL, n_aa = 7, taxid = 9606)
-
-\method{add_site_seq}{glyexp_experiment}(exp, fasta = NULL, n_aa = 7, taxid = 9606)
 
 \method{add_site_seq}{default}(exp, fasta = NULL, n_aa = 7, taxid = 9606)
 }

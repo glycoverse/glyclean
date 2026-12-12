@@ -6,13 +6,13 @@
 #' log-like coordinates whose original abundances cannot be recovered from
 #' scale metadata alone. Ordinary processing converts to the algorithm's working
 #' domain and restores the input scale. Filters return subsets of the original
-#' assay without a numeric round trip. These conventions apply to legacy
-#' experiments, glyco subclasses, and
+#' assay without a numeric round trip. These conventions apply to glyco
+#' subclasses and
 #' plain `SummarizedExperiment` objects wherever the operation supports them.
 #' Processing results from older `GlycomicSE` and `GlycoproteomicSE` objects
 #' record an absent `scale` field as `"raw"` to satisfy current S4 validity,
 #' including filters, skipped operations, and empty pipelines. The input is not
-#' modified. Legacy S3 and plain SE containers retain an absent `scale` field
+#' modified. Plain SE containers retain an absent `scale` field
 #' when no scale change is required. Read-only QC and history access do not
 #' modify metadata.
 #'
@@ -89,7 +89,7 @@ NULL
 # exponentiated: it is a coordinate system, not a known logarithm of abundance.
 .get_scale <- function(x) {
   metadata <- .get_container_metadata(x)
-  # Only a missing field denotes a legacy raw object, not an explicit NULL.
+  # Only a missing field denotes an older raw object, not an explicit NULL.
   if (!"scale" %in% names(metadata)) {
     return("raw")
   }
@@ -99,8 +99,8 @@ NULL
 }
 
 
-# Materialize the legacy default only where current glyco S4 validity requires
-# it. Ordinary SE and legacy S3 containers can retain their original metadata.
+# Materialize the raw default only where current glyco S4 validity requires
+# it. Plain SE containers can retain their original metadata.
 # Read through .get_scale() first so an explicit invalid value is never repaired.
 .ensure_scale_metadata <- function(x) {
   scale <- .get_scale(x)
@@ -194,14 +194,6 @@ NULL
   mat <- .work_matrix(exp, work_scale, allow_logx)
   sample_info <- .get_sample_info(exp)
   by_values <- .resolve_column_param(by, sample_info, "by", ncol(mat))
-  if (
-    inherits(exp, "glyexp_experiment") &&
-      is.character(by) &&
-      length(by) == 1L &&
-      by == "sample"
-  ) {
-    cli::cli_abort("Can't stratify by {.val {by}}.")
-  }
   result <- .apply_by_groups(mat, matrix_func, by_values, ...)
   if (is.null(output_scale)) {
     result <- .from_work_scale(result, scale, work_scale)
@@ -299,14 +291,6 @@ NULL
     )
   }
   by_values <- .resolve_column_param(by, .get_sample_info(x), "by", ncol(mat))
-  if (
-    inherits(x, "glyexp_experiment") &&
-      is.character(by) &&
-      length(by) == 1L &&
-      by == "sample"
-  ) {
-    cli::cli_abort("Can't stratify by {.val {by}}.")
-  }
   result <- .apply_by_groups(
     mat,
     function(values) {

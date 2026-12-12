@@ -459,7 +459,7 @@ test_that("normalization functions reject inputs outside supported containers", 
   )
 
   purrr::walk(funcs, function(fn) {
-    expect_error(fn(matrix(1:6, nrow = 2)), "glyexp_experiment")
-    expect_error(fn(1), "glyexp_experiment")
+    expect_error(fn(matrix(1:6, nrow = 2)), "SummarizedExperiment")
+    expect_error(fn(1), "SummarizedExperiment")
   })
 })

@@ -5,7 +5,7 @@
 #' This function handles both column names (strings) and direct factor/vector inputs.
 #'
 #' @param param The parameter to resolve (can be string, factor, or vector)
-#' @param sample_info The sample_info data frame (for experiment objects)
+#' @param sample_info A data frame of sample annotations.
 #' @param param_name The name of the parameter (for error messages)
 #' @param n_samples The number of samples (for validation)
 #' @param allow_null Whether NULL values are allowed
@@ -32,13 +32,13 @@
   if (is.character(param) && length(param) == 1) {
     if (is.null(sample_info)) {
       cli::cli_abort(
-        "Column name '{param}' provided for {.arg {param_name}}, but no sample_info available. Please provide a factor or vector instead."
+        "Column name '{param}' provided for {.arg {param_name}}, but no sample annotations available. Please provide a factor or vector instead."
       )
     }
     if (!param %in% colnames(sample_info)) {
       # When user explicitly provides a column name that doesn't exist, always error
       cli::cli_abort(
-        "The column {.val {param}} does not exist in {.var sample_info}."
+        "The column {.val {param}} does not exist in {.fn colData}."
       )
     }
     return(sample_info[[param]])
@@ -102,8 +102,7 @@
 #' @return A logical scalar.
 #' @noRd
 .is_glyclean_container <- function(x) {
-  inherits(x, "glyexp_experiment") ||
-    methods::is(x, "SummarizedExperiment")
+  methods::is(x, "SummarizedExperiment")
 }
 
 #' Validate a glyclean container
@@ -115,7 +114,7 @@
 .assert_glyclean_container <- function(x) {
   if (!.is_glyclean_container(x)) {
     cli::cli_abort(
-      "Must inherit from class 'glyexp_experiment' or 'SummarizedExperiment'."
+      "Must inherit from class 'SummarizedExperiment'."
     )
   }
   invisible(x)
@@ -124,7 +123,7 @@
 #' Validate a container for automatic preprocessing
 #'
 #' Automatic preprocessing depends on the explicit experiment type supplied by
-#' `glyexp_experiment`, `GlycomicSE`, and `GlycoproteomicSE` containers.
+#' `GlycomicSE` and `GlycoproteomicSE` containers.
 #'
 #' @param x An object.
 #'
@@ -132,12 +131,11 @@
 #' @noRd
 .assert_auto_container <- function(x) {
   if (
-    !inherits(x, "glyexp_experiment") &&
-      !methods::is(x, "GlycomicSE") &&
+    !methods::is(x, "GlycomicSE") &&
       !methods::is(x, "GlycoproteomicSE")
   ) {
     cli::cli_abort(
-      "Must inherit from class 'glyexp_experiment', 'GlycomicSE', or 'GlycoproteomicSE'."
+      "Must inherit from class 'GlycomicSE' or 'GlycoproteomicSE'."
     )
   }
   invisible(x)
@@ -151,9 +149,6 @@
 #' @noRd
 .get_expr_mat <- function(x) {
   .assert_glyclean_container(x)
-  if (inherits(x, "glyexp_experiment")) {
-    return(x$expr_mat)
-  }
   SummarizedExperiment::assay(x)
 }
 
@@ -161,13 +156,10 @@
 #'
 #' @param x A supported glyclean container.
 #'
-#' @return Annotation columns; legacy containers also include their sample ID.
+#' @return Annotation columns.
 #' @noRd
 .get_sample_info <- function(x) {
   .assert_glyclean_container(x)
-  if (inherits(x, "glyexp_experiment")) {
-    return(x$sample_info)
-  }
   tibble::as_tibble(SummarizedExperiment::colData(x))
 }
 
@@ -175,21 +167,17 @@
 #'
 #' @param x A supported glyclean container.
 #'
-#' @return Annotation columns; legacy containers also include their variable ID.
+#' @return Annotation columns.
 #' @noRd
 .get_var_info <- function(x) {
   .assert_glyclean_container(x)
-  if (inherits(x, "glyexp_experiment")) {
-    return(x$var_info)
-  }
   tibble::as_tibble(SummarizedExperiment::rowData(x))
 }
 
 #' Extract the experiment type from a glyclean container
 #'
 #' Plain `SummarizedExperiment` objects are always treated as `"others"`.
-#' Glyco experiment types require either an explicit legacy experiment type or
-#' a validated `GlycomicSE` or `GlycoproteomicSE` subclass.
+#' Glyco experiment types require a validated `GlycomicSE` or `GlycoproteomicSE` subclass.
 #'
 #' @param x A supported glyclean container.
 #'
@@ -203,16 +191,12 @@
   if (glyexp::is_glycoproteomic_se(x)) {
     return("glycoproteomics")
   }
-  if (inherits(x, "glyexp_experiment")) {
-    return(x$meta_data$exp_type)
-  }
   "others"
 }
 
 #' Require a glycoproteomics container
 #'
-#' Validate specialized glycoproteomics inputs while preserving the distinction
-#' between legacy experiment types and `SummarizedExperiment` subclasses.
+#' Check that the input is a `GlycoproteomicSE`.
 #'
 #' @param x A supported glyclean container.
 #' @param error_call The call to use in error messages.
@@ -282,9 +266,6 @@
 #' @noRd
 .get_container_metadata <- function(x) {
   .assert_glyclean_container(x)
-  if (inherits(x, "glyexp_experiment")) {
-    return(x$meta_data)
-  }
   S4Vectors::metadata(x)
 }
 
@@ -292,8 +273,8 @@
 #'
 #' @param x A supported glyclean container that supplies the output class.
 #' @param expr_mat The new abundance matrix.
-#' @param sample_info Sample annotations; legacy inputs include a `sample` ID.
-#' @param var_info Variable annotations; legacy inputs include a `variable` ID.
+#' @param sample_info Sample annotations.
+#' @param var_info Variable annotations.
 #' @param metadata Container metadata.
 #'
 #' @return A container with the same class as `x`.
@@ -306,14 +287,6 @@
   metadata = .get_container_metadata(x)
 ) {
   .assert_glyclean_container(x)
-
-  if (inherits(x, "glyexp_experiment")) {
-    x$expr_mat <- expr_mat
-    x$sample_info <- sample_info
-    x$var_info <- var_info
-    x$meta_data <- metadata
-    return(x)
-  }
 
   sample_info <- tibble::as_tibble(sample_info)
   var_info <- tibble::as_tibble(var_info)
@@ -350,54 +323,24 @@
 #' @noRd
 .subset_container <- function(x, rows = NULL, cols = NULL) {
   .assert_glyclean_container(x)
-  if (methods::is(x, "SummarizedExperiment")) {
-    if (is.null(rows)) {
-      rows <- seq_len(nrow(x))
-    }
-    if (is.null(cols)) {
-      cols <- seq_len(ncol(x))
-    }
-    x <- .ensure_scale_metadata(x)
-    return(x[rows, cols, drop = FALSE])
-  }
-
-  mat <- .get_expr_mat(x)
   if (is.null(rows)) {
-    rows <- seq_len(nrow(mat))
+    rows <- seq_len(nrow(x))
   }
   if (is.null(cols)) {
-    cols <- seq_len(ncol(mat))
+    cols <- seq_len(ncol(x))
   }
-
-  new_mat <- mat[rows, cols, drop = FALSE]
-  sample_info <- .get_sample_info(x)
-  var_info <- .get_var_info(x)
-  sample_info <- sample_info[
-    match(colnames(new_mat), sample_info$sample),
-    ,
-    drop = FALSE
-  ]
-  var_info <- var_info[
-    match(rownames(new_mat), var_info$variable),
-    ,
-    drop = FALSE
-  ]
-  .rebuild_container(
-    x,
-    expr_mat = new_mat,
-    sample_info = sample_info,
-    var_info = var_info
-  )
+  x <- .ensure_scale_metadata(x)
+  x[rows, cols, drop = FALSE]
 }
 
 #' Update an experiment expression matrix
 #'
-#' @param exp A `glyexp_experiment` object.
+#' @param exp A `SummarizedExperiment` object.
 #' @param matrix_func Function to apply to the expression matrix.
 #' @param by Optional grouping specification.
 #' @param ... Additional arguments passed to `matrix_func`.
 #'
-#' @return A modified `glyexp_experiment` object.
+#' @return A modified `SummarizedExperiment` object.
 #' @keywords internal
 #' @noRd
 .update_expr_mat <- function(exp, matrix_func, by = NULL, ...) {
@@ -419,19 +362,6 @@
     n_samples = ncol(expr_mat),
     allow_null = TRUE
   )
-
-  # Validate `by` argument
-  if (!is.null(by_values)) {
-    # Check for special case
-    if (
-      inherits(exp, "glyexp_experiment") &&
-        is.character(by) &&
-        length(by) == 1 &&
-        by == "sample"
-    ) {
-      cli::cli_abort("Can't stratify by {.val {by}}.")
-    }
-  }
 
   # Apply function with optional grouping
   .apply_by_groups(expr_mat, matrix_func, by_values, ...)

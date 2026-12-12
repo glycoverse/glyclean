@@ -41,9 +41,7 @@
 #' On the other hand, the "peptide" column is removed for "gf" level,
 #' as one "glycoform" can contain multiple "peptides".
 #'
-#' @param exp A glycomics or glycoproteomics container: a
-#'   [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or legacy
-#'   `glyexp_experiment` object.
+#' @param exp A [glyexp::GlycomicSE()] or [glyexp::GlycoproteomicSE()] object.
 #'   Ordinary scales (`raw`, `log`, `log2`, and `log10`) are converted internally
 #'   to raw abundances for aggregation. `logx` is rejected.
 #' @param to_level The aggregation level. If `NULL` (the default), glycomics data
@@ -92,25 +90,6 @@ glyclean_aggregate <- function(
   seed = 123
 ) {
   UseMethod("glyclean_aggregate")
-}
-
-#' @rdname aggregate
-#' @export
-glyclean_aggregate.glyexp_experiment <- function(
-  exp,
-  to_level = NULL,
-  standardize_variable = TRUE,
-  f = sum,
-  seed = 123
-) {
-  .aggregate_container(
-    exp,
-    to_level = to_level,
-    standardize_variable = standardize_variable,
-    f = f,
-    seed = seed,
-    error_call = quote(glyclean_aggregate())
-  )
 }
 
 #' @seealso [data_scales] for working domains and supported input scales.
@@ -248,7 +227,7 @@ glyclean_aggregate.GlycoproteomicSE <- function(
       }
       cli::cli_abort(
         c(
-          "All required columns must be present in `var_info`.",
+          "All required columns must be present in `rowData()`.",
           "i" = "Required columns: {.field {var_info_cols}}.",
           "x" = "Missing columns: {.field {missing_cols}}.",
           "i" = fallback_message
@@ -258,7 +237,7 @@ glyclean_aggregate.GlycoproteomicSE <- function(
     }
     cli::cli_abort(
       c(
-        "All required columns must be present in `var_info`.",
+        "All required columns must be present in `rowData()`.",
         "i" = "Required columns: {.field {var_info_cols}}.",
         "x" = "Missing columns: {.field {missing_cols}}."
       ),
@@ -266,19 +245,8 @@ glyclean_aggregate.GlycoproteomicSE <- function(
     )
   }
   group_id <- .get_aggregation_group_id(var_info, var_info_cols)
-  aggregation_info <- var_info
-  if (inherits(exp, "glyexp_experiment")) {
-    aggregation_info$variable <- NULL
-  }
-  var_info_df <- .get_aggr_var_info(aggregation_info, var_info_cols, group_id)
+  var_info_df <- .get_aggr_var_info(var_info, var_info_cols, group_id)
   variable_names <- paste0("V", seq_len(nrow(var_info_df)))
-  if (inherits(exp, "glyexp_experiment")) {
-    var_info_df <- tibble::add_column(
-      var_info_df,
-      variable = variable_names,
-      .before = 1
-    )
-  }
   step <- .new_pipeline_step(
     aggregate,
     list(
@@ -384,10 +352,7 @@ glyclean_aggregate.default <- function(
   seed = 123
 ) {
   cli::cli_abort(c(
-    paste0(
-      "{.arg exp} must be a {.cls glyexp_experiment}, {.cls GlycomicSE}, ",
-      "or {.cls GlycoproteomicSE} object."
-    ),
+    "{.arg exp} must be a {.cls GlycomicSE} or {.cls GlycoproteomicSE} object.",
     "x" = "Got {.cls {class(exp)}}."
   ))
 }

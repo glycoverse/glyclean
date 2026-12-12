@@ -443,8 +443,7 @@ test_that("QC derives raw summaries and log coordinates from scale metadata", {
 test_that("containers default absent scale to raw but reject explicit invalid scales", {
   inputs <- list(
     scale_test_matrix(),
-    plain_se(scale_test_matrix()),
-    legacy_exp(60, 8)
+    plain_se(scale_test_matrix())
   )
   for (input in inputs) {
     for (scale in known_scales) {
@@ -600,12 +599,9 @@ test_that("batch inverse offset preserves zero abundance and direct coordinates"
   ))))
 })
 
-test_that("processing and replay preserve scale across legacy and plain containers", {
+test_that("processing and replay preserve scale across glyco and plain SE inputs", {
   x <- scale_test_matrix(12, 8)
-  legacy <- legacy_exp(12, 8)
-  legacy$expr_mat <- .get_expr_mat(x)
-  legacy$sample_info <- .get_sample_info(x)
-  inputs <- list(x, plain_se(x), legacy)
+  inputs <- list(x, plain_se(x))
   for (input in inputs) {
     for (scale in known_scales) {
       original <- scale_input(input, scale)

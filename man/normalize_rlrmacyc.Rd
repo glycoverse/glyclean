@@ -12,7 +12,7 @@ normalize_rlrmacyc(x, n_iter = 3, by = NULL)
 
 \item{n_iter}{The number of iterations to perform. Default is 3.}
 
-\item{by}{Either a column name in \code{sample_info} (string) or a factor/vector
+\item{by}{Either a column name in \code{colData()} (string) or a factor/vector
 specifying group assignments for each sample. Optional.
 If provided, the normalization will be performed within each group.}
 }

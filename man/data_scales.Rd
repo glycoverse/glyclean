@@ -10,13 +10,13 @@ logarithm, while \code{"log2"} and \code{"log10"} use their named bases. \code{"
 log-like coordinates whose original abundances cannot be recovered from
 scale metadata alone. Ordinary processing converts to the algorithm's working
 domain and restores the input scale. Filters return subsets of the original
-assay without a numeric round trip. These conventions apply to legacy
-experiments, glyco subclasses, and
+assay without a numeric round trip. These conventions apply to glyco
+subclasses and
 plain \code{SummarizedExperiment} objects wherever the operation supports them.
 Processing results from older \code{GlycomicSE} and \code{GlycoproteomicSE} objects
 record an absent \code{scale} field as \code{"raw"} to satisfy current S4 validity,
 including filters, skipped operations, and empty pipelines. The input is not
-modified. Legacy S3 and plain SE containers retain an absent \code{scale} field
+modified. Plain SE containers retain an absent \code{scale} field
 when no scale change is required. Read-only QC and history access do not
 modify metadata.
 }

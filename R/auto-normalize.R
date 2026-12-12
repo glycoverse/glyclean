@@ -12,7 +12,7 @@
 #'
 #' @param exp A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param group_col The column name in sample_info for groups. Default is "group".
+#' @param group_col The column name in `colData()` for groups. Default is "group".
 #'   Can be NULL when no group information is available.
 #'
 #' @returns The normalized input container, with its class preserved.
@@ -57,7 +57,7 @@ auto_normalize <- function(
 
 #' Choose the deterministic automatic normalization strategy
 #'
-#' @param exp_type Experiment type from [glyexp::get_exp_type()].
+#' @param exp_type Experiment type inferred from the SE class.
 #'
 #' @returns A list containing the reported experiment type and method name.
 #' @noRd

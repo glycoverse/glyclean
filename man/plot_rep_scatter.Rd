@@ -10,7 +10,7 @@ plot_rep_scatter(exp, rep_col, n_pairs = 9, seed = 123)
 \item{exp}{A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}}, \code{\link[glyexp:GlycoproteomicSE]{glyexp::GlycoproteomicSE()}}, or
 \code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment::SummarizedExperiment()}} object.}
 
-\item{rep_col}{Column name in \code{sample_info} used to define replicate groups.
+\item{rep_col}{Column name in \code{colData()} used to define replicate groups.
 Samples with the same value in this column are treated as replicates
 (e.g. \code{c("A", "A", "A", "B", "B", "B")} indicates three replicates for
 sample A and three for sample B).}

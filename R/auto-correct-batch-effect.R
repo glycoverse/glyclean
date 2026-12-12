@@ -13,9 +13,9 @@
 #'
 #' @param exp A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param group_col The column name in sample_info for groups. Default is "group".
+#' @param group_col The column name in `colData()` for groups. Default is "group".
 #'   Can be NULL when no group information is available.
-#' @param batch_col The column name in sample_info for batches. Default is "batch".
+#' @param batch_col The column name in `colData()` for batches. Default is "batch".
 #'   Can be NULL when no batch information is available.
 #' @param prop_threshold The proportion of variables that must show significant batch effects to perform batch correction.
 #'   Default is 0.3 (30%).
@@ -49,7 +49,7 @@ auto_correct_batch_effect <- function(
   # Check if batch column exists
   if (is.null(batch_col) || !batch_col %in% colnames(sample_info)) {
     cli::cli_alert_info(
-      "Batch column {.field {batch_col}} not found in sample_info. Skipping batch correction."
+      "Batch column {.field {batch_col}} not found in `colData()`. Skipping batch correction."
     )
     return(exp)
   }

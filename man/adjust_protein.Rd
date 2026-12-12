@@ -2,18 +2,10 @@
 % Please edit documentation in R/pro-adjust.R
 \name{adjust_protein}
 \alias{adjust_protein}
-\alias{adjust_protein.glyexp_experiment}
 \alias{adjust_protein.default}
 \title{Adjust Protein Expression}
 \usage{
 adjust_protein(
-  exp,
-  pro_expr_mat,
-  method = c("ratio", "reg"),
-  pro_scale = "raw"
-)
-
-\method{adjust_protein}{glyexp_experiment}(
   exp,
   pro_expr_mat,
   method = c("ratio", "reg"),

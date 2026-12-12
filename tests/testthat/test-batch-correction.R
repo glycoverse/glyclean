@@ -64,7 +64,7 @@ test_that("correct_batch_effect errors when no batch column exists", {
   # Should error when batch column doesn't exist
   expect_error(
     correct_batch_effect(exp),
-    "The column \"batch\" does not exist in `sample_info`"
+    "The column \"batch\" does not exist in `colData\\(\\)`"
   )
 })
 
@@ -770,7 +770,7 @@ test_that("correct_batch_effect handles missing batch column gracefully", {
   # Test with non-existent batch column - should throw error as expected
   expect_error(
     correct_batch_effect(exp, batch = "non_existent_batch"),
-    "The column \"non_existent_batch\" does not exist in `sample_info`"
+    "The column \"non_existent_batch\" does not exist in `colData\\(\\)`"
   )
 })
 
@@ -800,7 +800,7 @@ test_that("detect_batch_effect handles missing batch column gracefully", {
   # Should throw error when batch column doesn't exist
   expect_error(
     detect_batch_effect(exp, batch = "non_existent_batch"),
-    "The column \"non_existent_batch\" does not exist in `sample_info`"
+    "The column \"non_existent_batch\" does not exist in `colData\\(\\)`"
   )
 })
 
@@ -811,12 +811,12 @@ test_that("batch functions handle default batch column missing", {
   # Test with default batch parameter when column doesn't exist
   expect_error(
     correct_batch_effect(exp), # Uses default batch = "batch"
-    "The column \"batch\" does not exist in `sample_info`"
+    "The column \"batch\" does not exist in `colData\\(\\)`"
   )
 
   expect_error(
     detect_batch_effect(exp), # Uses default batch = "batch"
-    "The column \"batch\" does not exist in `sample_info`"
+    "The column \"batch\" does not exist in `colData\\(\\)`"
   )
 })
 
@@ -1021,8 +1021,8 @@ test_that("correct_batch_effect validates method parameter", {
 test_that("batch correction functions reject unsupported inputs", {
   mat <- matrix(1:12, nrow = 3)
 
-  expect_error(correct_batch_effect(mat), "glyexp_experiment")
-  expect_error(detect_batch_effect(mat), "glyexp_experiment")
+  expect_error(correct_batch_effect(mat), "SummarizedExperiment")
+  expect_error(detect_batch_effect(mat), "SummarizedExperiment")
 })
 
 test_that("batch detection separates group and batch in unbalanced designs", {

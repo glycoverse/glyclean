@@ -13,7 +13,7 @@ auto_remove(exp, preset = "discovery", group_col = "group")
 \item{preset}{One of "simple", "discovery", or "biomarker".
 Default "discovery" if group information is available, otherwise "simple".}
 
-\item{group_col}{The column name in sample_info for groups. Default is "group".
+\item{group_col}{The column name in \code{colData()} for groups. Default is "group".
 Can be NULL when no group information is available.}
 }
 \value{

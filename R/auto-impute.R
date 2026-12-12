@@ -13,13 +13,13 @@
 #' - `n_samples > 100`: [impute_miss_forest()] for glycomics and
 #'   [impute_bpca()] for glycoproteomics.
 #'
-#' Other experiment types use the glycoproteomics defaults as a conservative
-#' fallback. [impute_sample_min()] and [impute_half_sample_min()] remain
+#' Plain `SummarizedExperiment` objects use [impute_min_prob()] at every
+#' sample count. [impute_sample_min()] and [impute_half_sample_min()] remain
 #' available for manual use, but they are not selected automatically.
 #'
 #' @param exp A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param group_col The column name in sample_info for groups. Default is "group".
+#' @param group_col The column name in `colData()` for groups. Default is "group".
 #'   Can be NULL when no group information is available.
 #' @param seed Non-negative integer seed for random number generation. Default is
 #'   `123`. The caller's random state is restored, including on errors.
@@ -72,7 +72,7 @@ auto_impute <- function(
 #' Choose the deterministic automatic imputation strategy
 #'
 #' @param n_samples Number of samples in the experiment.
-#' @param exp_type Experiment type from [glyexp::get_exp_type()].
+#' @param exp_type Experiment type inferred from the SE class.
 #'
 #' @returns A list containing the normalized experiment type, sample-count
 #'   group label, and method name.
@@ -86,12 +86,6 @@ auto_impute <- function(
       exp_type = exp_type,
       sample_group = stringr::str_glue("n_samples = {n_samples}"),
       method_name = "impute_min_prob"
-    ))
-  }
-  if (exp_type %in% c("traitomics", "traitproteomics")) {
-    cli::cli_abort(c(
-      "Can only apply automatic imputation on glycomics and glycoproteomics experiments.",
-      "x" = "Experiment type {.val {exp_type}} is not supported."
     ))
   }
 

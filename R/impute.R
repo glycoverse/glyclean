@@ -89,7 +89,7 @@ impute_half_sample_min <- function(x) {
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
 #' @param k The number of nearest neighbors to consider.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Used for grouping when imputing missing values.
 #' @param seed Non-negative integer seed for random number generation. Default is
 #'   `123`. The caller's random state is restored, including on errors.
@@ -127,7 +127,7 @@ impute_sw_knn <- function(x, k = 5, by = NULL, ..., seed = 123) {
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
 #' @param k The number of nearest neighbors to consider.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Used for grouping when imputing missing values.
 #' @param seed Non-negative integer seed for random number generation. Default is
 #'   `123`. The caller's random state is restored, including on errors.
@@ -168,7 +168,7 @@ impute_fw_knn <- function(x, k = 5, by = NULL, ..., seed = 123) {
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Used for grouping when imputing missing values.
 #' @param seed Non-negative integer seed for random number generation. Default is
 #'   `123`. The caller's random state is restored, including on errors.
@@ -205,7 +205,7 @@ impute_bpca <- function(x, by = NULL, ..., seed = 123) {
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Used for grouping when imputing missing values.
 #' @param seed Non-negative integer seed for random number generation. Default is
 #'   `123`. The caller's random state is restored, including on errors.
@@ -243,7 +243,7 @@ impute_ppca <- function(x, by = NULL, ..., seed = 123) {
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Used for grouping when imputing missing values.
 #' @param seed Non-negative integer seed for random number generation. Default is
 #'   `123`. The caller's random state is restored, including on errors.
@@ -280,7 +280,7 @@ impute_svd <- function(x, by = NULL, ..., seed = 123) {
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Used for grouping when imputing missing values.
 #' @param q Quantile used to estimate the lower-intensity center for each
 #'   sample. Default is `0.01`.
@@ -330,7 +330,7 @@ impute_min_prob <- function(
 #'
 #' @param x A [glyexp::GlycomicSE()], [glyexp::GlycoproteomicSE()], or
 #'   [SummarizedExperiment::SummarizedExperiment()] object.
-#' @param by Either a column name in `sample_info` (string) or a factor/vector
+#' @param by Either a column name in `colData()` (string) or a factor/vector
 #'   specifying group assignments for each sample. Used for grouping when imputing missing values.
 #' @param seed Non-negative integer seed for random number generation. Default is
 #'   `123`. The caller's random state is restored, including on errors.

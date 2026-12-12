@@ -88,35 +88,6 @@ simple_exp <- function(n_var, n_samp) {
   test_glycomic_se(expr_mat, sample_info, var_info)
 }
 
-legacy_exp <- function(
-  n_var,
-  n_samp,
-  exp_type = "others",
-  glycan_type = NULL
-) {
-  sample_info <- tibble::tibble(sample = paste0("S", seq_len(n_samp)))
-  var_info <- tibble::tibble(variable = paste0("V", seq_len(n_var)))
-  if (exp_type == "traitproteomics") {
-    var_info$protein <- paste0("P", seq_len(n_var))
-    var_info$protein_site <- as.integer(seq_len(n_var))
-  }
-  expr_mat <- matrix(seq_len(n_var * n_samp), nrow = n_var)
-  colnames(expr_mat) <- sample_info$sample
-  rownames(expr_mat) <- var_info$variable
-  # The deprecated constructor is intentional fixture setup; warnings from
-  # processing these legacy containers must still remain visible to tests.
-  withr::with_options(
-    list(lifecycle_verbosity = "quiet"),
-    glyexp::experiment(
-      expr_mat,
-      sample_info = sample_info,
-      var_info = var_info,
-      exp_type = exp_type,
-      glycan_type = glycan_type
-    )
-  )
-}
-
 complex_exp <- function() {
   sample_info <- tibble::tibble(
     sample = paste0("S", 1:6),
@@ -255,20 +226,4 @@ simple_glycoproteomic_exp <- function(n_var, n_samp) {
   colnames(expr_mat) <- sample_info$sample
   rownames(expr_mat) <- var_info$variable
   test_glycoproteomic_se(expr_mat, sample_info, var_info)
-}
-
-# Explicit adapters for fixtures exercising the legacy experiment contract.
-legacy_sample_info <- function(x) {
-  tibble::add_column(
-    tibble::as_tibble(SummarizedExperiment::colData(x)),
-    sample = colnames(x),
-    .before = 1
-  )
-}
-legacy_var_info <- function(x) {
-  tibble::add_column(
-    tibble::as_tibble(SummarizedExperiment::rowData(x)),
-    variable = rownames(x),
-    .before = 1
-  )
 }

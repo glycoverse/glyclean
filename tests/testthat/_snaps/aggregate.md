@@ -32,7 +32,7 @@
       standardize_variable = FALSE)
     Condition
       Error in `glyclean_aggregate()`:
-      ! All required columns must be present in `var_info`.
+      ! All required columns must be present in `rowData()`.
       i Required columns: glycan_composition and glycan_structure.
       x Missing columns: glycan_structure.
       i You might want to aggregate to "g" level.
@@ -43,7 +43,7 @@
       aggregate(exp, to_level = "gp", standardize_variable = FALSE)
     Condition
       Error in `glyclean_aggregate()`:
-      ! All required columns must be present in `var_info`.
+      ! All required columns must be present in `rowData()`.
       i Required columns: peptide, protein, glycan_composition, peptide_site, and protein_site.
       x Missing columns: peptide and peptide_site.
 
@@ -53,7 +53,7 @@
       aggregate(exp, to_level = "gfs", standardize_variable = FALSE)
     Condition
       Error in `glyclean_aggregate()`:
-      ! All required columns must be present in `var_info`.
+      ! All required columns must be present in `rowData()`.
       i Required columns: protein, glycan_composition, glycan_structure, and protein_site.
       x Missing columns: glycan_structure.
       i You might want to aggregate to "gp" or "gf" level.
